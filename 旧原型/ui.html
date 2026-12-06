@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>弑君者 · 打 BOSS</title>
+<style>
+  :root { --bg:#101218; --card:#f6f3e9; --ink:#1d2230; --red:#c0392b; --line:#2a3040; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:#e8ecf5; font:15px/1.5 "Microsoft YaHei",system-ui,sans-serif; }
+  header { display:flex; gap:18px; align-items:center; padding:14px 20px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  h1 { font-size:17px; margin:0; font-weight:600; letter-spacing:1px; }
+  .stat { font-size:13px; color:#9aa4b8; }
+  .stat b { color:#e8ecf5; font-weight:600; }
+  main { display:flex; gap:24px; padding:22px; flex-wrap:wrap; align-items:flex-start; }
+  .boss { background:#161a24; border:1px solid var(--line); border-radius:14px; padding:18px 22px; min-width:230px; }
+  .boss .name { font-size:34px; font-weight:700; }
+  .boss .red { color:var(--red); }
+  .hpbar { height:9px; background:#222836; border-radius:6px; overflow:hidden; margin:10px 0 6px; }
+  .hpbar i { display:block; height:100%; background:linear-gradient(90deg,#e05a4a,#e0a24a); }
+  .panel { flex:1; min-width:320px; }
+  .hand { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 16px; }
+  .card { width:58px; height:82px; background:var(--card); border-radius:8px; color:var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; user-select:none; border:2px solid transparent; box-shadow:0 2px 0 rgba(0,0,0,.35); }
+  .card.red { color:var(--red); }
+  .card .r { font-size:22px; font-weight:700; line-height:1; }
+  .card .s { font-size:20px; }
+  .card.sel { border-color:#6ea8ff; transform:translateY(-6px); }
+  .card.dim { opacity:.4; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  button { background:#26304a; color:#e8ecf5; border:1px solid #38425c; border-radius:9px; padding:9px 16px; font-size:14px; cursor:pointer; }
+  button:hover { background:#2f3a58; }
+  button.primary { background:#3b6cf0; border-color:#3b6cf0; }
+  button:disabled { opacity:.4; cursor:not-allowed; }
+  .hint { color:#9aa4b8; font-size:13px; margin:8px 0; }
+  .tip { color:#e0a24a; font-size:13px; }
+  .log { margin-top:18px; font-size:13px; color:#9aa4b8; max-height:180px; overflow:auto; border-top:1px solid var(--line); padding-top:10px; }
+  .log div { padding:2px 0; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#c0392b; color:#fff; padding:10px 18px; border-radius:9px; opacity:0; transition:.2s; }
+  .toast.show { opacity:1; }
+</style>
+<header>
+  <h1>弑君者</h1>
+  <div class="stat">第 <b id="round">-</b> 回合 · 轮 <b id="turn">-</b> 号</div>
+  <div class="stat">牌库 <b id="tavern">-</b> · 弃牌 <b id="discard">-</b> · 场上盾 <b id="shield">-</b></div>
+  <div class="stat">剩余王 <b id="left">-</b></div>
+</header>
+<main>
+  <section class="boss">
+    <div class="hint">当前 BOSS</div>
+    <div class="name" id="bossName">-</div>
+    <div class="hpbar"><i id="hpbar" style="width:0%"></i></div>
+    <div class="stat">血 <b id="hp">-</b> · 攻 <b id="atk">-</b></div>
+    <div class="tip" id="blocked"></div>
+    <div class="hint" id="plays"></div>
+  </section>
+  <section class="panel">
+    <div class="hint" id="who">你的手牌（2 号）</div>
+    <div class="hand" id="hand"></div>
+    <div class="row">
+      <button class="primary" id="play" onclick="act('play')">出牌</button>
+      <button id="pass" onclick="act('yield')">让过</button>
+      <button id="reload" onclick="refresh()">刷新</button>
+    </div>
+    <div class="hint" id="rule">一张 / A+一张 / 同点数组合（和≤10）。♥回牌库 ♦摸牌 ♣双倍伤害 ♠减攻击。</div>
+    <div class="log" id="log"></div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const SEAT = "2";
+let S = null;
+let selected = new Set();
+
+const SUITS = {S:"♠", H:"♥", D:"♦", C:"♣"};
+const RANK = {1:"A",11:"J",12:"Q",13:"K"};
+
+function label(c){ const [r,s]=c; return (RANK[r]||r)+SUITS[s]; }
+function suitColor(s){ return (s==="H"||s==="D") ? "red" : ""; }
+
+async function refresh(){
+  const r = await fetch("/api/state?seat="+SEAT+"&t="+Date.now());
+  S = await r.json();
+  if (S.error) { toast(S.error); return; }
+  render();
+}
+
+function render(){
+  document.getElementById("round").textContent = S.round;
+  document.getElementById("turn").textContent = S.turn;
+  document.getElementById("tavern").textContent = S.tavern;
+  document.getElementById("discard").textContent = S.discard;
+  document.getElementById("shield").textContent = S.shield;
+  document.getElementById("left").textContent = S.boss.left;
+  const b = S.boss;
+  document.getElementById("bossName").textContent = SUITS[b.suit]+b.rank;
+  document.getElementById("bossName").className = "name " + suitColor(b.suit);
+  const maxHp = {J:20,Q:30,K:40}[b.rank] || 20;
+  document.getElementById("hp").textContent = b.hp;
+  document.getElementById("atk").textContent = b.atk;
+  document.getElementById("hpbar").style.width = Math.max(0, Math.min(100, b.hp/maxHp*100)) + "%";
+  document.getElementById("blocked").textContent = "（这个 BOSS 挡掉 " + SUITS[b.suit] + " 的花色技能）";
+  const plays = S.roundPlays || [];
+  const tableCards = (S.table || []).map(c => (RANK[c[0]]||c[0]) + SUITS[c[1]]);
+  document.getElementById("plays").textContent =
+    (tableCards.length ? ("场上（打这只 BOSS 出的牌）：" + tableCards.join("、")) : "场上还没牌")
+    + (plays.length ? "　｜　本回合：" + plays.join("、") : "");
+
+  const hand = document.getElementById("hand");
+  hand.innerHTML = "";
+  for (const c of S.hand){
+    const d = document.createElement("div");
+    d.className = "card " + suitColor(c[1]) + (selected.has(c.join(",")) ? " sel" : "");
+    d.innerHTML = `<div class="r">${RANK[c[0]]||c[0]}</div><div class="s">${SUITS[c[1]]}</div>`;
+    d.onclick = () => { const k=c.join(","); selected.has(k)?selected.delete(k):selected.add(k); render(); };
+    hand.appendChild(d);
+  }
+
+  const needDef = S.pendingDefense && String(S.pendingDefense.seat)===SEAT;
+  document.getElementById("play").disabled = S.turn!=Number(SEAT) || S.over;
+  document.getElementById("pass").disabled = S.turn!=Number(SEAT) || needDef || S.over;
+  document.getElementById("rule").textContent = needDef
+    ? `对方攻击 ${S.pendingDefense.need} 点：选牌后点「出牌」= 弃牌抵挡（总和要 ≥ 需求）`
+    : "一张 / A+一张 / 同点数组合（和≤10）。♥回牌库 ♦摸牌 ♣双倍伤害 ♠减攻击。";
+
+  const log = document.getElementById("log");
+  log.innerHTML = (S.log||[]).map(x=>`<div>${x}</div>`).join("") || "<div>还没有动作</div>";
+}
+
+async function act(kind){
+  const cards = [...selected].map(k=>k.split(",").map(x=>Number(x)||x));
+  let action = kind;
+  if (kind==="play" && S.pendingDefense) action = "defend";
+  const r = await fetch("/api/act", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({seat:SEAT, action, cards})});
+  const j = await r.json();
+  selected.clear();
+  if (!j.ok) toast((j.error||"").split("\n").pop()||"不行");
+  if (j.state) { S = j.state; render(); } else refresh();
+}
+
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"), 2200); }
+
+refresh();
+setInterval(refresh, 4000);
+</script>
+</html>

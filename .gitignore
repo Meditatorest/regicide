@@ -1,0 +1,15 @@
+# Large raw art archives & debug screenshots (kept locally on disk)
+doubao-images/
+弑君者-截图/
+
+# Generated distribution copies
+弑君者-web/
+弑君者-便携版.zip
+
+# OS / Editor / Temp files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+node_modules/

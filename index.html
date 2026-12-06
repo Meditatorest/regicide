@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>弑君者 · Regicide</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="voidBg"></div>
+<div id="voidFlash"></div>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>弑君者</h1>
+      <span class="en">REGICIDE</span>
+    </div>
+    <div class="progress">
+      <span>君主</span>
+      <b id="defeatedCount">0</b>
+      <span>/ 12</span>
+      <div class="progress-bar"><i id="progressFill"></i></div>
+    </div>
+    <button class="btn small toggle-btn" id="btnBgm" title="背景音乐">乐</button>
+    <button class="btn small toggle-btn" id="btnSfx" title="音效">效</button>
+    <button class="btn small" id="btnFx" title="演出速度（×1 / ×2 / ×4）">演 ×1</button>
+    <button class="btn small" id="btnSkills">技能</button>
+    <button class="btn small" id="btnRules">规则</button>
+    <button class="btn small" id="btnRestart">重开</button>
+  </header>
+
+  <div class="body">
+    <div class="main">
+      <section class="table">
+        <div class="pile-col">
+          <div class="pile" id="pileCastle">
+            <div class="pile-stack"><i class="back"></i><i class="back"></i><i class="back"></i></div>
+            <div class="pile-meta">
+              <span class="pile-name">城堡</span>
+              <span class="pile-count" data-count>0</span>
+            </div>
+          </div>
+          <div class="pile" id="pileTavern">
+            <div class="pile-stack"><i class="back"></i><i class="back"></i><i class="back"></i></div>
+            <div class="pile-meta">
+              <span class="pile-name">酒馆</span>
+              <span class="pile-count" data-count>0</span>
+            </div>
+          </div>
+          <div class="pile" id="pileDiscard">
+            <div class="pile-stack"><i class="back"></i><i class="back"></i><i class="back"></i></div>
+            <div class="pile-meta">
+              <span class="pile-name">弃牌</span>
+              <span class="pile-count" data-count>0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="center-col">
+          <div class="monarch-block">
+            <div id="monarchSlot"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="void-strip" id="voidStrip"></div>
+
+      <section class="playzone">
+        <div class="zone-label">已出牌</div>
+        <div class="cards-row" id="playArea"></div>
+      </section>
+
+      <section class="handzone">
+        <div class="players-row" id="playersRow"></div>
+      </section>
+    </div>
+
+    <aside class="log-col">
+      <div class="log-head">战 报</div>
+      <div class="log-list" id="logList"></div>
+    </aside>
+  </div>
+
+  <footer class="actionbar">
+    <div class="hint" id="actionHint"></div>
+    <div class="actionrow">
+      <div class="skillbar" id="skillBar"></div>
+      <div class="buttons">
+        <button class="btn primary" id="btnPlay">打出</button>
+        <button class="btn" id="btnPass">让过</button>
+        <button class="btn" id="btnHit">弃牌承伤</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="overlay" id="overlay" style="display:none;">
+  <div class="panel" id="panel"></div>
+</div>
+<div class="toast" id="toast"></div>
+<button class="btn small" id="endBtn">结 算</button>
+
+<div class="comic" id="comic">
+  <img class="comic-img" id="comicImg" alt="" draggable="false">
+  <div class="comic-shade"></div>
+  <div class="comic-caption">
+    <div class="comic-text" id="comicText"></div>
+    <div class="comic-bar">
+      <span class="comic-page" id="comicPage">1 / 6</span>
+      <div class="comic-dots" id="comicDots"></div>
+      <div class="comic-actions">
+        <button class="btn small" id="comicSkip">跳过</button>
+        <button class="btn primary" id="comicNext">继续</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <script src="js/data.js"></script>
+  <script src="js/skills.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

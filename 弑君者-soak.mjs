@@ -1,11 +1,10 @@
 // 弑君者 · 难度压测：两边都交给鱼宝 AI 自己打，统计打到第几位。
 // 用法：node 弑君者-soak.mjs [每档局数，默认 120]
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadGameSource } from './scripts/load-game.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const html = fs.readFileSync(process.env.REGICIDE_HTML || path.join(here, '弑君者.html'), 'utf8');
-const src = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const src = loadGameSource(here);
 
 // ---- 假时钟：setTimeout 收进队列，手动推 ----
 const pending = [];

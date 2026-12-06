@@ -1,12 +1,11 @@
 // 弑君者 · 逻辑自测（无 DOM，纯状态机）
 // 用法：node 弑君者-test.mjs
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadGameSource } from './scripts/load-game.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const html = fs.readFileSync(path.join(here, '弑君者.html'), 'utf8');
-const src = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const src = loadGameSource(here);
 
 // ---- 假时钟：把 setTimeout 收进队列，手动 flush ----
 const pending = [];

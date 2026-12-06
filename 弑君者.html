@@ -1090,10 +1090,12 @@
   </div>
 </div>
 
+
 <script>
 (function () {
   'use strict';
 
+  // >>> js/data.js
   var HAS_DOM = typeof document !== 'undefined';
 
   /* ============================ 常量 ============================ */
@@ -1252,6 +1254,7 @@
     return 1 + Math.floor(Math.random() * sides);
   }
 
+  // >>> js/skills.js
   /* ============================ 主动技能 ============================ */
 
   // 只有「强化里标了 active: true」的技能会出现在下面的技能栏里。
@@ -2213,6 +2216,7 @@
     return true;
   }
 
+  // >>> js/sound.js
   /* ============================ 声音（全部合成，无外部文件） ============================ */
 
   var Sound = (function () {
@@ -2778,6 +2782,7 @@
     };
   })();
 
+  // >>> js/fx.js
   /* ============================ 特效层（纯视觉，不改状态） ============================ */
   var FX = (function () {
     var rate = 1;
@@ -3193,6 +3198,7 @@
     };
   })();
 
+  // >>> js/engine.js
   /* ============================ 工具 ============================ */
 
   function $(sel) { return document.querySelector(sel); }
@@ -4884,6 +4890,7 @@
     setTimeout(function () { showEndOverlayOnce(false); }, 1400);
   }
 
+  // >>> js/ai.js
   /* ============================ 鱼宝 AI ============================ */
 
   var AI_LINES = {
@@ -5513,6 +5520,7 @@
     }, 560);
   }
 
+  // >>> js/ui.js
   /* ============================ 渲染 ============================ */
 
   function cardHTML(c, opt) {
@@ -6295,6 +6303,7 @@
     if (r) r.addEventListener('click', function () { if (G) G.phase = 'over'; showRules(); });
   }
 
+  // >>> js/main.js
   /* ============================ 初始化 ============================ */
 
   function init() {

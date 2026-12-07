@@ -31,8 +31,9 @@ function cardLabel(c) {
 
 var G = null;
 
-function createGame(numPlayers, aiIndex) {
+function createGame(numPlayers, aiIndex, difficulty) {
   if (typeof aiIndex !== 'number') aiIndex = -1;
+  var diff = difficulty || 'normal';
   var humanCount = numPlayers - (aiIndex >= 0 ? 1 : 0);
   var players = [];
   for (var i = 0; i < numPlayers; i++) {
@@ -92,6 +93,7 @@ function createGame(numPlayers, aiIndex) {
   shuffle(tavern);
 
   return {
+    difficulty: diff,
     numPlayers: numPlayers,
     players: players,
     turn: 0,                // 固定由玩家 1（你）先手
@@ -146,14 +148,16 @@ function createGame(numPlayers, aiIndex) {
   };
 }
 
-function startGame(numPlayers, aiIndex) {
+function startGame(numPlayers, aiIndex, difficulty) {
   if (G && G.aiTimer) { clearTimeout(G.aiTimer); }
   if (HAS_DOM && document.body) {
     document.body.classList.remove('void-mode');
     var vf = document.getElementById('voidFlash');
     if (vf) vf.classList.remove('on');
+    var eb = document.getElementById('endBtn');
+    if (eb) eb.style.display = 'none';
   }
-  G = createGame(numPlayers, aiIndex);
+  G = createGame(numPlayers, aiIndex, difficulty);
   G.aiTimer = null;
   G.aiThinking = false;
   G.players.forEach(function (p) {
@@ -162,12 +166,19 @@ function startGame(numPlayers, aiIndex) {
       p.hand.push(G.tavern.pop());
     }
   });
-  if (HAS_DOM) { $('#logList').innerHTML = ''; }
+  if (HAS_DOM) {
+    var ll = $('#logList');
+    if (ll) ll.innerHTML = '';
+    if (typeof TitleUI !== 'undefined' && TitleUI && typeof TitleUI.enterBattle === 'function') {
+      TitleUI.enterBattle();
+    }
+  }
   addLog('<b class="hl">' + G.players[G.turn].name + '</b> 先手。城堡里还有 12 位君主。', 'turn');
   spawnMonarch();
   G.phase = 'play';
   Sound.startBgm();
   render();
+  if (HAS_DOM && typeof SaveManager !== 'undefined') SaveManager.autoSave();
   maybeScheduleAI(900);
 }
 
@@ -215,6 +226,7 @@ function spawnMonarch() {
   if (idx >= 9) addLog('第 9 位起，君主的生命都在往上堆。', 'dim');
   addLog(MONARCH_FLAVOR[card.suit] || '', 'dim');
   if (isFinal) addLog('最后一位国王。乐声都变了调。', 'big');
+  if (typeof Gallery !== 'undefined') Gallery.recordEnemySeen(card.suit + card.rank);
   Sound.play('boss');
 }
 
@@ -254,6 +266,7 @@ function spawnVoidMonarch() {
   addLog('100 生命 / 25 反击。<b>免疫所有花色效果，受到的伤害减半</b>；每 2 回合（所有人各行动 2 次）吞掉护盾、反击 +5。', 'warn');
   addLog('两张小丑牌能各撕掉它一层壳 —— 壳都撕掉，它会直接暴怒。', 'dim');
   voidArrive();
+  if (typeof Gallery !== 'undefined') Gallery.recordEnemySeen('V0');
   Sound.play('void');
 }
 
@@ -283,6 +296,7 @@ function voidPhase2(from) {
   m.hp = m.maxHp;
   m.name = '暴怒 · 邪异之源';
   m.voidTick = 0;
+  if (typeof Gallery !== 'undefined') Gallery.recordEnemySeen('V1');
   if (from === 'joker') {
     addLog('两层壳都被撕掉了 —— <b class="hl">暴怒 · 邪异之源</b> 从灰里站了起来，血回满了。', 'big');
   } else {
@@ -1172,6 +1186,10 @@ function defeatMonarch(exact) {
   if (isVoid) {
     addLog('<b class="hl">邪异之源</b> 被斩落 —— 它散成一场灰，王座厅终于安静了。', 'big');
     Sound.play('kill');
+    if (typeof Gallery !== 'undefined') {
+      Gallery.recordEnemyDefeat('V0', false);
+      if (m.bossPhase === 2) Gallery.recordEnemyDefeat('V1', false);
+    }
     if (HAS_DOM && document.body) document.body.classList.remove('void-mode');
     G.defeated = TOTAL_MONARCHS;
     G.voidDefeated = true;
@@ -1213,6 +1231,7 @@ function defeatMonarch(exact) {
   var tamed = !!(exact || mercy);
   if (tamed) G.tameCount++;
   else G.killCount++;
+  if (typeof Gallery !== 'undefined') Gallery.recordEnemyDefeat(card.suit + card.rank, tamed);
   if (tamed && greedy) {
     killer.tamedCount = (killer.tamedCount || 0) + 1;
     // 每感化一位，已有的战利品也一起涨（拿到技能时补算过一次，之后逐只叠加）
@@ -1610,6 +1629,7 @@ function beginTurn() {
   G.rounds++;
   addLog('—— 轮到 <b>' + G.players[G.turn].name + '</b> ——', 'turn');
   render();
+  if (HAS_DOM && typeof SaveManager !== 'undefined') SaveManager.autoSave();
   maybeScheduleAI(950);
 }
 
@@ -1661,6 +1681,7 @@ function endGame(type) {
   G.ending = type;
   G.overWin = (type === 'true' || type === 'happy');
   G.need = 0;
+  if (typeof Gallery !== 'undefined') Gallery.unlockEnding(type);
   addLog('<b class="hl">' + info.tag + ' · ' + info.title + '</b>', 'big');
   Sound.stopBgm();
   Sound.play(G.overWin ? 'win' : 'lose');

@@ -456,25 +456,45 @@ function twHumanPick() {
 }
 
 function onKey(e) {
+  if (typeof TitleUI !== 'undefined' && TitleUI && TitleUI.handleGlobalKey(e)) return;
   if (!G) return;
-  if (e.key === 'Escape') {
-    if (G.phase === 'play' || G.phase === 'damage') { G.selected = {}; render(); }
+  var ov = document.getElementById('overlay');
+  if (ov && ov.style.display !== 'none') return;
+
+  var tag = document.activeElement && document.activeElement.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+  if (Settings.matches(e, 'cancel')) {
+    if (G.phase === 'play' || G.phase === 'damage' || G.phase === 'theworld') {
+      e.preventDefault();
+      G.selected = {};
+      render();
+    }
     return;
   }
-  if (e.key === 'Enter' || e.key === ' ') {
-    if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
+
+  var isBtnFocused = (tag === 'BUTTON');
+  if (Settings.matches(e, 'play') && (G.phase === 'play' || G.phase === 'theworld')) {
+    if (isBtnFocused && (e.key === 'Enter' || e.key === ' ')) return;
     e.preventDefault();
-    if (G.phase === 'play') doPlay();
-    else if (G.phase === 'damage') doTakeHit();
+    doPlay();
     return;
   }
-  if (e.key.toLowerCase() === 'p') {
-    if (G.phase === 'play') doPass();
+  if (Settings.matches(e, 'hit') && G.phase === 'damage') {
+    if (isBtnFocused && (e.key === 'Enter' || e.key === ' ')) return;
+    e.preventDefault();
+    doTakeHit();
     return;
   }
-  if (/^[1-9]$/.test(e.key)) {
+  if (Settings.matches(e, 'pass') && G.phase === 'play') {
+    e.preventDefault();
+    doPass();
+    return;
+  }
+  var skIdx = Settings.matchSkillIndex(e);
+  if (skIdx >= 0) {
     var owned = ACTIVE_SKILLS.filter(function (s) { return hasUpgrade(s.id); });
-    var sk = owned[Number(e.key) - 1];
+    var sk = owned[skIdx];
     if (sk) { e.preventDefault(); useSkill(sk.id); }
   }
 }
@@ -578,7 +598,8 @@ function renderComic() {
   txt.classList.add('in');
 
   if (page) page.textContent = (comicIndex + 1) + ' / ' + INTRO_PANELS.length;
-  if (next) next.textContent = comicIndex >= INTRO_PANELS.length - 1 ? '开始游戏' : '继续';
+  if (next) next.textContent = comicIndex >= INTRO_PANELS.length - 1 ? '踏入王城' : '继续';
+  if (typeof Gallery !== 'undefined') Gallery.unlockCG('story-' + (comicIndex + 1));
   if (dots) {
     var html = '';
     for (var i = 0; i < INTRO_PANELS.length; i++) {
@@ -606,105 +627,36 @@ function comicNextPage() {
 }
 
 function closeComic() {
+  Sound.setTier(0);
   Sound.startBgm();
   var box = document.getElementById('comic');
   if (box) box.style.display = 'none';
   markIntroSeen();
+  if (typeof Gallery !== 'undefined') Gallery.unlockStoryAll();
+  if (typeof TitleUI !== 'undefined' && TitleUI) {
+    if (TitleUI.consumeComicReturn()) return;
+    TitleUI.showHome();
+    return;
+  }
   var ov = document.getElementById('overlay');
   if (!ov || ov.style.display === 'none') showStartOverlay();
 }
 
 function showStartOverlay() {
   if (!HAS_DOM) return;
-  openPanel(
-    '<div class="ov-title">弑 君 者</div>' +
-    '<div class="ov-sub">REGICIDE</div>' +
-    '<p class="ov-text">十二位君主盘踞城堡，你们只有一副扑克，和彼此的默契。<br>打穿骑士、皇后、国王三关，把他们从黑暗里唤醒。</p>' +
-    '<div class="ov-btns">' +
-      '<button class="btn primary ai-invite" id="btnWithAI">🐟 和鱼宝一起打</button>' +
-    '</div>' +
-    '<div class="ov-label" style="margin-top:26px;">或 者 自 己 开 一 桌</div>' +
-    '<div class="ov-btns">' +
-      '<button class="btn" data-n="1">单人</button>' +
-      '<button class="btn" data-n="2">2 人</button>' +
-      '<button class="btn" data-n="3">3 人</button>' +
-      '<button class="btn" data-n="4">4 人</button>' +
-    '</div>' +
-    '<div class="ov-foot"><span class="ov-link" id="btnReplayIntro">回顾剧情</span> · 鱼宝会自动出牌 · 热座模式同一台设备轮流操作 · Enter 出牌 / P 让过 / Esc 取消</div>'
-  );
-
-  var replayIntro = document.querySelector('#btnReplayIntro');
-  if (replayIntro) replayIntro.addEventListener('click', showComic);
-
-  var withAI = document.querySelector('#btnWithAI');
-  if (withAI) withAI.addEventListener('click', function () {
-    closePanel();
-    startGame(2, 1);
-  });
-
-  var btns = document.querySelectorAll('#panel [data-n]');
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].addEventListener('click', function () {
-      var n = Number(this.dataset.n);
-      closePanel();
-      startGame(n);
-    });
+  closePanel();
+  if (typeof TitleUI !== 'undefined' && TitleUI && typeof TitleUI.showHome === 'function') {
+    TitleUI.showHome();
+    return;
   }
 }
 
 function showRules() {
   if (!HAS_DOM) return;
-  var wasRunning = G && G.phase !== 'over' && G.phase !== 'start';
-  openPanel(
-    '<div class="ov-title" style="font-size:26px;">玩 法</div>' +
-    '<div class="ov-sub">REGICIDE · RULES</div>' +
-    '<div class="rule-body">' +
-      '<h3>目标</h3>' +
-      '<p>合作游戏。城堡里有 12 位君主：4 张骑士（20 血 / 10 攻）→ 4 张皇后（30 血 / 15 攻）→ 4 张国王（40 血 / 20 攻）。全部击败就赢；任何一人挡不住反击，全队立刻输。</p>' +
-      '<p>第 12 位君主倒下后，王座底下还会爬出终极 BOSS「邪异之源」（100 血 / 25 反击）。它一起算在胜利条件里 —— 打掉它，王座才真的归你们。</p>' +
-      '<h3>结局</h3>' +
-      '<p>每击败一位君主都会记为一次 <b>击杀</b> 或 <b>感化</b>（恰好击杀、口才归顺、王者风范都算感化）。12 位打完后按击杀数进不同结局：击杀 ≥9 → 弑君者；3–8 → 混乱时代；击杀 ≤2 时才会遇到隐藏 BOSS，击败它后，全感化 → 君民同心，否则 → 重归和平。没遇到隐藏 BOSS 的局不会发 SSR。</p>' +
-      '<h3>你的牌</h3>' +
-      '<p>40 张勇士牌（2–10）、4 张宠物牌（A，算 1 点）、0–2 张小丑牌。开局每人摸到手牌上限：1人 8 张 / 2人 7 张 / 3人 6 张 / 4人 5 张。</p>' +
-      '<h3>一个回合的四步</h3>' +
-      '<p><em>1. 出牌或让过</em> —— 出牌就结算；让过就直接跳到第 4 步挨打。</p>' +
-      '<p><em>2. 激活花色技能</em> —— 打出的牌有几张不同花色，就结算几个技能，<b>都按这次出牌的总点数算</b>。</p>' +
-      '<p><em>3. 造成伤害</em> —— 总点数就是伤害，打在同一位君主身上会累积。</p>' +
-      '<p><em>4. 承受反击</em> —— 君主没死就反击你，你必须弃掉<b>总点数 ≥ 攻击力</b> 的手牌抵挡，否则全队失败。</p>' +
-      '<h3>四种花色</h3>' +
-      '<div class="suit-row"><span class="k" style="color:#c9554a;">♥ 红桃</span><span class="r">治疗：从弃牌堆随机捞回「总点数」张牌，放到酒馆牌堆底。</span></div>' +
-      '<div class="suit-row"><span class="k" style="color:#c9554a;">♦ 方块</span><span class="r">摸牌：所有人从牌堆顶摸牌，一共「总点数」张，从你开始轮流摸，满手牌就跳过。</span></div>' +
-      '<div class="suit-row"><span class="k">♣ 梅花</span><span class="r">强攻：这次伤害翻倍。</span></div>' +
-      '<div class="suit-row"><span class="k">♠ 黑桃</span><span class="r">防御：为当前君主积攒「总点数」点减伤，<b>跨回合累积</b>，君主倒下才清零。</span></div>' +
-      '<h3>连招与宠物</h3>' +
-      '<p>点数相同的牌可以一起打出（2 张 3、3 张 2、4 张 2……），但<b>连招总和不能超过 10</b>。点数不要求花色相同，各花色技能都会触发。</p>' +
-      '<p>宠物牌（A）算 1 点，可以单出，也可以和任意一张牌配对打出，总值相加（A + 10 = 11，<b>不受 10 点限制</b>），两张牌的花色技能按总值分别结算。</p>' +
-      '<h3>君主的免疫</h3>' +
-      '<p>每位君主都免疫自己花色的技能 —— 打出同花色的牌照样造成伤害，但那个花色的技能不触发，连梅花翻倍也会被免疫掉。</p>' +
-      '<p>小丑牌可以单独打出，撕掉当前君主的花色免疫，本回合还能继续正常出牌。</p>' +
-      '<h3>击杀奖励</h3>' +
-      '<p>如果伤害<b>刚刚好</b>等于君主剩余血量，这张君主牌会被塞进酒馆牌堆顶，之后可以摸到并打出（保留它的反击值：骑士 10 / 皇后 15 / 国王 20）。伤害溢出的则直接进弃牌堆。</p>' +
-      '<h3>升级与主动技能</h3>' +
-      '<p>第 3 / 7 / 11 / 12 位君主倒下后，会弹出三选一强化 —— <b>每位玩家各挑一份</b>（从打出最后一击的人开始依次选，鱼宝自己抽）。带「主动」标记的技能会出现在下方的技能栏里：轮到你出牌时点一下就能用，标着「一次性」的整局只能放一次。</p>' +
-      '<p>强化是「谁拿到归谁」的 —— 每个人只吃自己的被动、只按自己的主动；但牌打出来的抽牌、加盾、治疗这些花色效果，还是全队一起享受。</p>' +
-      '<p>技能栏可以按数字键 1–9 直接放（超出 9 个的部分点按钮）。星爆气流斩 / 呼魂 算一次出牌；蓄意轰拳在出牌阶段或被反击时都能用，砸完这一回合就结束；行医 / 醉酒 / 舍得 / 千术师 / 观星者 不占行动；The World、大灭、豪赌之王 会改变这一回合的出牌节奏。</p>' +
-      '<p>邪异之源会把所有花色效果压掉一半 —— 只有梅花例外，×2 只压到 ×1.5，不然翻倍就等于白打了。</p>' +
-      '<h3>一句话攻略</h3>' +
-      '<p>① 能一回合打死就别挨打；② 打不死就先甩黑桃攒护盾，护盾够了之后每次攻击都免费；③ 手牌快见底时打方块补牌；④ 红桃把用掉的牌捞回牌堆，让方块有牌可摸。</p>' +
-      '<h3>关于鱼宝</h3>' +
-      '<p>鱼宝是自动行动的队友：轮到她时自己选牌、自己承伤、自己弃牌。她会算伤害和护盾，但不会读心——这局怎么规划，还是你说了算。</p>' +
-      '<h3>提示</h3>' +
-      '<p>红桃和方块只在「不同花色」时各算一次；一个回合里打出的牌会一直留在桌上，直到这位君主倒下。</p>' +
-    '</div>' +
-    '<div style="display:flex;justify-content:center;margin-top:24px;gap:10px;">' +
-      '<button class="btn primary" id="ruleClose">知道了</button>' +
-    '</div>'
-  );
-  var btn = document.querySelector('#ruleClose');
-  if (btn) btn.addEventListener('click', function () {
-    closePanel();
-    if (!wasRunning) showStartOverlay();
-  });
+  if (typeof TitleUI !== 'undefined' && TitleUI && typeof TitleUI.openHelp === 'function') {
+    TitleUI.openHelp(0);
+    return;
+  }
 }
 
 function showEndOverlayOnce(isWin) {

@@ -978,11 +978,1801 @@
     .skillbar { order: 2; }
     .declare-row { order: 3; }
   }
+
+
+  /* ============================================================================
+     绯夜哥特 · 全新开始界面与配套完整系统样式（Noir Gothic Title Suite）
+     ============================================================================ */
+
+  :root {
+    --ng-bg: #07060d;
+    --ng-surface: rgba(13, 10, 22, 0.88);
+    --ng-surface-2: rgba(20, 15, 34, 0.92);
+    --ng-gold: #d8b36a;
+    --ng-gold-bright: #f3dca2;
+    --ng-gold-dim: rgba(216, 179, 106, 0.36);
+    --ng-crimson: #c92a42;
+    --ng-crimson-glow: rgba(201, 42, 66, 0.38);
+    --ng-violet: #8b4ce6;
+    --ng-violet-glow: rgba(139, 76, 230, 0.34);
+    --ng-ink: #f2ede4;
+    --ng-muted: #9e95ae;
+    --ng-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 处于标题界面时隐藏底层牌桌 */
+  body.in-title #app {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  #app {
+    transition: opacity 0.45s var(--ng-ease);
+  }
+
+  /* 开幕漫画右上醒目 SKIP 按钮 */
+  .comic-skip-top {
+    position: fixed;
+    top: 24px;
+    right: 28px;
+    z-index: 64;
+    padding: 8px 18px;
+    border-radius: 2px;
+    border: 1px solid rgba(216, 179, 106, 0.48);
+    background: rgba(9, 7, 16, 0.72);
+    backdrop-filter: blur(8px);
+    color: var(--ng-gold-bright);
+    font-family: inherit;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ng-ease), border-color 0.2s var(--ng-ease), transform 0.2s var(--ng-ease);
+  }
+  .comic-skip-top:hover {
+    background: rgba(201, 42, 66, 0.26);
+    border-color: var(--ng-gold-bright);
+    transform: translateY(-1px);
+  }
+
+  /* ---------------- 全屏开始界面舞台 ---------------- */
+
+  .title-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 42;
+    display: none;
+    overflow: hidden;
+    background: var(--ng-bg);
+  }
+  body.in-title .title-screen {
+    display: block;
+  }
+
+  .ts-bg {
+    position: absolute;
+    inset: -2%;
+    background: url("assets/title-bg.jpg") 62% center / cover no-repeat;
+    filter: brightness(0.96) saturate(1.06) contrast(1.04);
+    transform: scale(1.03);
+    animation: tsSlowBreath 26s ease-in-out infinite alternate;
+  }
+  @keyframes tsSlowBreath {
+    from { transform: scale(1.03) translate3d(0, 0, 0); }
+    to   { transform: scale(1.07) translate3d(-0.6%, -0.4%, 0); }
+  }
+
+  .ts-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(92deg, rgba(6, 5, 12, 0.90) 0%, rgba(7, 6, 14, 0.72) 28%, rgba(8, 6, 16, 0.24) 48%, rgba(7, 5, 13, 0.04) 70%, rgba(6, 4, 11, 0.34) 100%),
+      linear-gradient(180deg, rgba(6, 5, 11, 0.32) 0%, transparent 18%, transparent 80%, rgba(5, 4, 10, 0.72) 100%);
+  }
+
+  .ts-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* 右侧双弑君者先导立绘舞台 */
+  .ts-stage {
+    position: absolute;
+    right: clamp(32px, 5.5vw, 96px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(360px, 44vw, 660px);
+    height: clamp(440px, 76vh, 700px);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .ts-stage-halo {
+    position: absolute;
+    inset: 8% 6%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 38% 48%, rgba(201, 42, 66, 0.16), transparent 58%),
+      radial-gradient(circle at 66% 52%, rgba(139, 76, 230, 0.22), transparent 62%);
+    filter: blur(28px);
+  }
+
+  .ts-hero {
+    position: absolute;
+    margin: 0;
+    width: 53%;
+    aspect-ratio: 3 / 4;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(216, 179, 106, 0.32);
+    box-shadow:
+      0 24px 64px rgba(0, 0, 0, 0.78),
+      0 0 0 1px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(243, 220, 162, 0.16);
+    background: #090711;
+  }
+  .ts-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 14%;
+    display: block;
+    filter: brightness(0.92) contrast(1.04);
+  }
+  .ts-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(7, 6, 13, 0.08) 0%, transparent 45%, rgba(7, 6, 13, 0.88) 100%);
+  }
+  .ts-hero figcaption {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ts-hero figcaption span {
+    font-family: "Songti SC", "STSong", "SimSun", Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--ng-gold-bright);
+  }
+  .ts-hero figcaption i {
+    font-style: normal;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    color: var(--ng-muted);
+  }
+
+  .ts-hero-yubao {
+    left: 0;
+    top: 4%;
+    z-index: 2;
+    border-color: rgba(201, 42, 66, 0.42);
+  }
+  .ts-hero-xingmiao {
+    right: 0;
+    bottom: 4%;
+    z-index: 3;
+    border-color: rgba(168, 126, 240, 0.46);
+  }
+
+  /* 左侧：标题与 7 项菜单 */
+  .ts-left {
+    position: relative;
+    z-index: 4;
+    height: 100%;
+    width: min(540px, 52vw);
+    padding: clamp(32px, 5.5vh, 64px) clamp(32px, 5vw, 76px) clamp(24px, 4vh, 42px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .ts-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ts-crest {
+    margin-bottom: 10px;
+    opacity: 0.92;
+  }
+  .ts-title {
+    margin: 0;
+    font-family: "Songti SC", "STSong", "SimSun", Georgia, serif;
+    font-size: clamp(42px, 4.6vw, 66px);
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    line-height: 1.06;
+    background: linear-gradient(180deg, #fff5dc 0%, #e4c073 58%, #a67c34 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 6px 26px rgba(216, 179, 106, 0.26));
+  }
+  .ts-en {
+    margin-top: 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12px;
+    letter-spacing: 0.56em;
+    color: rgba(216, 179, 106, 0.72);
+    padding-left: 3px;
+  }
+  .ts-tagline {
+    margin: 14px 0 0;
+    max-width: 38ch;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ng-muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* 7 项大作级无框哥特菜单 */
+  .ts-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: auto 0;
+    padding: 16px 0;
+  }
+
+  .ts-item {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    width: 100%;
+    max-width: 390px;
+    padding: 10px 18px 10px 14px;
+    border: 0;
+    border-left: 2px solid transparent;
+    background: transparent;
+    color: #dfd8eb;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s var(--ng-ease), color 0.2s var(--ng-ease), border-color 0.2s var(--ng-ease), background-color 0.22s var(--ng-ease);
+  }
+
+  .ts-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(216, 179, 106, 0.14), rgba(139, 76, 230, 0.05) 65%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.22s var(--ng-ease);
+    pointer-events: none;
+  }
+
+  .ts-item .ts-mark {
+    font-size: 10px;
+    color: rgba(216, 179, 106, 0.56);
+    transition: color 0.2s var(--ng-ease), transform 0.2s var(--ng-ease);
+  }
+
+  .ts-item .ts-label {
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    line-height: 1.25;
+  }
+
+  .ts-item .ts-sub {
+    margin-left: auto;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: rgba(158, 149, 174, 0.66);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 185px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ts-item.is-primary {
+    border-left-color: rgba(216, 179, 106, 0.72);
+    color: var(--ng-gold-bright);
+  }
+  .ts-item.is-primary .ts-mark {
+    color: var(--ng-crimson);
+  }
+  .ts-item.is-primary::before {
+    opacity: 0.55;
+  }
+
+  .ts-item.has-save .ts-sub {
+    color: rgba(232, 200, 130, 0.85);
+  }
+
+  .ts-item.is-muted {
+    color: rgba(208, 198, 224, 0.66);
+  }
+
+  .ts-item:hover,
+  .ts-item:focus-visible {
+    outline: none;
+    transform: translateX(7px);
+    color: var(--ng-gold-bright);
+    border-left-color: var(--ng-gold-bright);
+  }
+  .ts-item:hover::before,
+  .ts-item:focus-visible::before {
+    opacity: 1;
+  }
+  .ts-item:hover .ts-mark,
+  .ts-item:focus-visible .ts-mark {
+    color: var(--ng-crimson);
+    transform: scale(1.25);
+  }
+
+  .ts-item.is-exit:hover,
+  .ts-item.is-exit:focus-visible {
+    color: #f4b2bc;
+    border-left-color: var(--ng-crimson);
+  }
+  .ts-item.is-exit:hover::before,
+  .ts-item.is-exit:focus-visible::before {
+    background: linear-gradient(90deg, rgba(201, 42, 66, 0.2), transparent 90%);
+  }
+
+  .ts-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: rgba(158, 149, 174, 0.72);
+    letter-spacing: 0.08em;
+  }
+  .ts-sep { opacity: 0.4; }
+
+  /* ---------------- 二级全屏哥特弹层 ---------------- */
+
+  .ts-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 56;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .ts-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 3, 9, 0.82);
+    backdrop-filter: blur(10px);
+  }
+
+  .ts-modal-shell {
+    position: relative;
+    z-index: 1;
+    width: min(760px, 94vw);
+    max-height: min(86vh, 820px);
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, rgba(16, 12, 27, 0.96), rgba(9, 7, 16, 0.98));
+    border: 1px solid rgba(216, 179, 106, 0.36);
+    box-shadow:
+      0 28px 80px rgba(0, 0, 0, 0.85),
+      0 0 0 1px rgba(0, 0, 0, 0.7),
+      inset 0 1px 0 rgba(243, 220, 162, 0.14);
+    border-radius: 4px;
+    overflow: hidden;
+    animation: tmEnter 0.22s var(--ng-ease);
+  }
+  .ts-modal-shell.is-wide {
+    width: min(980px, 94vw);
+  }
+  @keyframes tmEnter {
+    from { opacity: 0; transform: translateY(10px) scale(0.985); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .tm-head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px 16px;
+    border-bottom: 1px solid rgba(216, 179, 106, 0.18);
+    background: linear-gradient(90deg, rgba(216, 179, 106, 0.08), transparent 65%);
+  }
+  .tm-head-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .tm-title {
+    margin: 0;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--ng-gold-bright);
+  }
+  .tm-en {
+    margin-top: 2px;
+    font-family: Georgia, serif;
+    font-size: 10.5px;
+    letter-spacing: 0.34em;
+    color: rgba(158, 149, 174, 0.72);
+  }
+
+  .tm-back,
+  .tm-close {
+    border: 1px solid rgba(216, 179, 106, 0.32);
+    background: rgba(216, 179, 106, 0.08);
+    color: var(--ng-gold-bright);
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.18s var(--ng-ease), border-color 0.18s var(--ng-ease);
+  }
+  .tm-back {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+  }
+  .tm-close {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tm-back:hover,
+  .tm-close:hover {
+    background: rgba(201, 42, 66, 0.24);
+    border-color: var(--ng-gold-bright);
+  }
+
+  .tm-tabs {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 4px;
+    padding: 0 24px;
+    border-bottom: 1px solid rgba(216, 179, 106, 0.16);
+    background: rgba(7, 5, 13, 0.52);
+  }
+  .tm-tab {
+    padding: 12px 18px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--ng-muted);
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: color 0.18s var(--ng-ease), border-color 0.18s var(--ng-ease);
+  }
+  .tm-tab i {
+    font-style: normal;
+    font-size: 12px;
+    margin-left: 6px;
+    opacity: 0.72;
+    font-variant-numeric: tabular-nums;
+  }
+  .tm-tab:hover { color: var(--ng-ink); }
+  .tm-tab.is-on {
+    color: var(--ng-gold-bright);
+    border-bottom-color: var(--ng-gold);
+  }
+
+  .tm-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 20px 24px 24px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(216, 179, 106, 0.36) rgba(8, 6, 14, 0.5);
+  }
+  .tm-body::-webkit-scrollbar,
+  .log-list::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .tm-body::-webkit-scrollbar-track,
+  .log-list::-webkit-scrollbar-track {
+    background: rgba(8, 6, 14, 0.55);
+  }
+  .tm-body::-webkit-scrollbar-thumb,
+  .log-list::-webkit-scrollbar-thumb {
+    background: rgba(216, 179, 106, 0.34);
+    border-radius: 3px;
+  }
+  .tm-body::-webkit-scrollbar-thumb:hover,
+  .log-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(216, 179, 106, 0.62);
+  }
+  .tm-lead {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ng-muted);
+  }
+
+  /* ---------------- 难度选择与「绝望」乱码异化特效 ---------------- */
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .diff-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    padding: 18px 16px 16px;
+    min-height: 248px;
+    border-radius: 4px;
+    border: 1px solid rgba(216, 179, 106, 0.24);
+    background: linear-gradient(180deg, rgba(22, 17, 36, 0.85), rgba(10, 8, 18, 0.94));
+    color: var(--ng-ink);
+    font-family: inherit;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.22s var(--ng-ease), border-color 0.22s var(--ng-ease), box-shadow 0.22s var(--ng-ease);
+  }
+  .diff-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--ng-gold);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65), 0 0 24px rgba(216, 179, 106, 0.16);
+  }
+  .diff-card.is-selected {
+    border-color: var(--ng-gold-bright);
+  }
+  .diff-en {
+    font-family: Georgia, serif;
+    font-size: 10.5px;
+    letter-spacing: 0.3em;
+    color: rgba(216, 179, 106, 0.68);
+  }
+  .diff-name {
+    margin-top: 12px;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--ng-gold-bright);
+    line-height: 1.15;
+  }
+  .diff-sub {
+    margin-top: 6px;
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    color: #cbb8e8;
+  }
+  .diff-desc {
+    margin: 14px 0 auto;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ng-muted);
+  }
+  .diff-note {
+    margin-top: 14px;
+    padding-top: 10px;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 11.5px;
+    color: rgba(216, 179, 106, 0.72);
+  }
+
+  /* 困难：绯红血月调性 */
+  .diff-hard {
+    border-color: rgba(201, 42, 66, 0.36);
+    background: linear-gradient(180deg, rgba(36, 12, 22, 0.88), rgba(14, 6, 12, 0.96));
+  }
+  .diff-hard .diff-name { color: #f6b3be; }
+  .diff-hard:hover {
+    border-color: #e84b63;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72), 0 0 28px rgba(201, 42, 66, 0.28);
+  }
+
+  /* 绝望：诡异深渊与乱码中透出「绝」「望」 */
+  .diff-despair {
+    border-color: rgba(180, 48, 122, 0.56);
+    background:
+      radial-gradient(circle at 50% 24%, rgba(164, 24, 68, 0.28), transparent 62%),
+      linear-gradient(180deg, rgba(22, 5, 28, 0.95), rgba(6, 2, 10, 0.98));
+    box-shadow: inset 0 0 28px rgba(139, 28, 86, 0.22);
+  }
+  .diff-despair::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+    opacity: 0.7;
+  }
+  .diff-despair .diff-en {
+    color: rgba(235, 92, 134, 0.82);
+  }
+  .diff-despair .diff-sub {
+    color: #e282a6;
+  }
+  .diff-despair:hover {
+    border-color: #f0466c;
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.85), 0 0 34px rgba(201, 42, 66, 0.36);
+  }
+  .diff-despair:hover .dg-core {
+    color: #fff2f6;
+    text-shadow:
+      -2px 0 6px rgba(240, 42, 84, 0.95),
+      2px 0 8px rgba(162, 76, 255, 0.95),
+      0 0 18px rgba(255, 90, 120, 0.85);
+  }
+
+  .diff-glitch {
+    display: inline-flex;
+    align-items: center;
+    letter-spacing: 0.02em;
+    font-size: 24px;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .dg-noise {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 16px;
+    color: rgba(182, 114, 214, 0.56);
+    text-shadow: 1px 0 4px rgba(201, 42, 66, 0.55);
+    margin: 0 1px;
+  }
+  .dg-core {
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #ffdce6;
+    text-shadow:
+      -1.5px 0 4px rgba(220, 38, 76, 0.9),
+      1.5px 0 5px rgba(146, 68, 240, 0.85),
+      0 0 14px rgba(201, 42, 66, 0.65);
+    animation: despairPulse 2.6s ease-in-out infinite;
+  }
+  @keyframes despairPulse {
+    0%, 100% { opacity: 0.84; transform: translateY(0); }
+    48%      { opacity: 1; transform: translateY(-0.5px); }
+    52%      { opacity: 0.66; transform: translateX(0.8px); }
+  }
+
+  /* ---------------- 模式与搭档选择 ---------------- */
+
+  .mode-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 13.5px;
+    color: var(--ng-muted);
+  }
+  .mode-diff-tag {
+    padding: 2px 10px;
+    border: 1px solid rgba(216, 179, 106, 0.45);
+    border-radius: 2px;
+    color: var(--ng-gold-bright);
+    font-weight: 600;
+  }
+  .mode-diff-tag.is-despair {
+    border-color: rgba(235, 68, 104, 0.7);
+    color: #ffc5d2;
+    background: rgba(164, 24, 68, 0.25);
+  }
+  .mode-diff-sub { opacity: 0.78; }
+
+  .mode-section-title {
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: rgba(216, 179, 106, 0.8);
+    margin-bottom: 12px;
+  }
+
+  .partner-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .partner-card {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px;
+    border-radius: 4px;
+    border: 1px solid rgba(216, 179, 106, 0.3);
+    background: linear-gradient(135deg, rgba(22, 16, 36, 0.9), rgba(10, 8, 18, 0.95));
+    color: var(--ng-ink);
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.2s var(--ng-ease), border-color 0.2s var(--ng-ease), box-shadow 0.2s var(--ng-ease);
+  }
+  .partner-card.is-ready:hover {
+    transform: translateY(-2px);
+    border-color: var(--ng-gold-bright);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 22px rgba(216, 179, 106, 0.16);
+  }
+  .partner-card.is-soon {
+    opacity: 0.74;
+    border-color: rgba(168, 126, 240, 0.28);
+  }
+  .partner-card.is-soon:hover {
+    opacity: 0.9;
+    border-color: rgba(168, 126, 240, 0.56);
+  }
+  .pc-portrait {
+    width: 112px;
+    aspect-ratio: 3 / 4;
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid rgba(216, 179, 106, 0.28);
+    background: #08060f;
+  }
+  .pc-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 14%;
+    display: block;
+  }
+  .pc-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .pc-role {
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    color: #e68c9a;
+  }
+  .pc-role.is-star {
+    color: #c9a6ff;
+  }
+  .pc-name {
+    margin-top: 4px;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ng-gold-bright);
+    letter-spacing: 0.08em;
+  }
+  .pc-desc {
+    margin: 8px 0 auto;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ng-muted);
+  }
+  .pc-cta {
+    margin-top: 10px;
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    color: var(--ng-gold);
+  }
+  .pc-cta.is-disabled { color: rgba(158, 149, 174, 0.7); }
+
+  .hotseat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .hotseat-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(216, 179, 106, 0.24);
+    background: rgba(16, 12, 26, 0.8);
+    color: var(--ng-ink);
+    font-family: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.18s var(--ng-ease), border-color 0.18s var(--ng-ease), background-color 0.18s var(--ng-ease);
+  }
+  .hotseat-btn b {
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    color: var(--ng-gold-bright);
+  }
+  .hotseat-btn span {
+    font-size: 11.5px;
+    color: var(--ng-muted);
+  }
+  .hotseat-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--ng-gold);
+    background: rgba(216, 179, 106, 0.12);
+  }
+
+  /* ---------------- 多槽存档列表（1 自动 + 5 手动） ---------------- */
+
+  .sv-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sv-slot {
+    display: grid;
+    grid-template-columns: 118px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+    border-radius: 4px;
+    border: 1px solid rgba(216, 179, 106, 0.22);
+    background: rgba(15, 11, 25, 0.82);
+  }
+  .sv-slot.is-auto {
+    border-color: rgba(139, 76, 230, 0.42);
+    background: linear-gradient(90deg, rgba(139, 76, 230, 0.14), rgba(15, 11, 25, 0.86) 45%);
+  }
+  .sv-slot.is-blank {
+    opacity: 0.78;
+    border-style: dashed;
+  }
+  .sv-badge {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sv-tag {
+    font-family: Georgia, serif;
+    font-size: 10.5px;
+    letter-spacing: 0.24em;
+    color: rgba(216, 179, 106, 0.72);
+  }
+  .sv-slot.is-auto .sv-tag { color: #c7a4ff; }
+  .sv-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ng-ink);
+  }
+  .sv-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+  .sv-info.is-empty {
+    color: rgba(158, 149, 174, 0.65);
+    font-size: 13px;
+  }
+  .sv-row1 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .sv-monarch {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ng-gold-bright);
+  }
+  .sv-diff {
+    font-size: 11.5px;
+    padding: 1px 8px;
+    border-radius: 2px;
+    border: 1px solid rgba(216, 179, 106, 0.36);
+    color: var(--ng-gold);
+  }
+  .sv-diff.is-despair {
+    border-color: rgba(235, 68, 104, 0.7);
+    color: #ffc2d0;
+    background: rgba(164, 24, 68, 0.28);
+  }
+  .sv-prog {
+    font-size: 12.5px;
+    color: #d6cde5;
+    font-variant-numeric: tabular-nums;
+  }
+  .sv-row2 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--ng-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .sv-time { color: rgba(158, 149, 174, 0.82); }
+  .sv-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* ---------------- 帮助：分章哥特典籍 ---------------- */
+
+  .help-layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 22px;
+  }
+  .help-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-right: 1px solid rgba(216, 179, 106, 0.16);
+    padding-right: 14px;
+  }
+  .help-tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--ng-muted);
+    font-family: inherit;
+    font-size: 13.5px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.18s var(--ng-ease), color 0.18s var(--ng-ease), border-color 0.18s var(--ng-ease);
+  }
+  .help-tab .ht-num {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    color: rgba(216, 179, 106, 0.6);
+  }
+  .help-tab:hover { color: var(--ng-ink); background: rgba(255, 255, 255, 0.04); }
+  .help-tab.is-on {
+    color: var(--ng-gold-bright);
+    border-color: rgba(216, 179, 106, 0.36);
+    background: rgba(216, 179, 106, 0.1);
+  }
+
+  .help-content h3 {
+    margin: 18px 0 8px;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 16.5px;
+    letter-spacing: 0.14em;
+    color: var(--ng-gold-bright);
+  }
+  .help-content h3:first-child { margin-top: 0; }
+  .help-content p,
+  .help-content li {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #d9d1e4;
+  }
+  .help-content p { margin: 0 0 10px; max-width: 64ch; }
+  .help-content ul,
+  .help-content ol { margin: 0 0 12px; padding-left: 20px; }
+  .help-content b { color: var(--ng-gold-bright); font-weight: 600; }
+
+  .rule-suits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .rs-item {
+    padding: 10px 12px;
+    border-radius: 3px;
+    border: 1px solid rgba(216, 179, 106, 0.18);
+    background: rgba(12, 9, 20, 0.72);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .rs-item b { font-size: 14px; color: var(--ng-gold-bright); }
+  .rs-item b.is-red { color: #e87a82; }
+  .rs-item span { font-size: 12.5px; line-height: 1.55; color: var(--ng-muted); }
+
+  .rule-keys {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .rule-keys > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(12, 9, 20, 0.72);
+    font-size: 13px;
+  }
+  .rule-keys kbd {
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid rgba(216, 179, 106, 0.42);
+    background: rgba(216, 179, 106, 0.12);
+    color: var(--ng-gold-bright);
+    font-family: inherit;
+    font-size: 12px;
+  }
+
+  /* ---------------- 游戏设置（音频 / 演出 / 自定义键位） ---------------- */
+
+  .set-body {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .set-section {
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(216, 179, 106, 0.14);
+  }
+  .set-section:last-of-type { border-bottom: 0; padding-bottom: 4px; }
+  .set-sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .set-sec-title {
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 15.5px;
+    letter-spacing: 0.18em;
+    color: var(--ng-gold-bright);
+    margin-bottom: 12px;
+  }
+  .set-hint {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    color: var(--ng-muted);
+  }
+
+  .set-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 10px 0;
+  }
+  .set-label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .set-label b { font-size: 14px; font-weight: 600; color: var(--ng-ink); }
+  .set-label span { font-size: 12px; color: var(--ng-muted); }
+
+  .set-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 290px;
+  }
+  .set-mute {
+    min-width: 60px;
+    padding: 5px 10px;
+    border-radius: 3px;
+    border: 1px solid rgba(216, 179, 106, 0.36);
+    background: rgba(216, 179, 106, 0.1);
+    color: var(--ng-gold-bright);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .set-mute.is-muted {
+    border-color: rgba(201, 42, 66, 0.45);
+    background: rgba(201, 42, 66, 0.16);
+    color: #f3a7b4;
+  }
+  .set-slider {
+    flex: 1 1 auto;
+    accent-color: var(--ng-gold);
+    cursor: pointer;
+  }
+  .set-val {
+    width: 44px;
+    text-align: right;
+    font-size: 13px;
+    color: var(--ng-gold-bright);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .seg-group {
+    display: inline-flex;
+    border: 1px solid rgba(216, 179, 106, 0.34);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .seg-btn {
+    padding: 7px 16px;
+    border: 0;
+    border-right: 1px solid rgba(216, 179, 106, 0.22);
+    background: rgba(14, 10, 24, 0.8);
+    color: var(--ng-muted);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.16s var(--ng-ease), color 0.16s var(--ng-ease);
+  }
+  .seg-btn:last-child { border-right: 0; }
+  .seg-btn:hover { color: var(--ng-ink); }
+  .seg-btn.is-on {
+    background: linear-gradient(180deg, #cfa552, #8e6c24);
+    color: #140e04;
+    font-weight: 600;
+  }
+
+  .kb-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .kb-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(12, 9, 20, 0.72);
+  }
+  .kb-name { font-size: 13.5px; color: var(--ng-ink); }
+  .kb-btn {
+    min-width: 92px;
+    padding: 6px 12px;
+    border-radius: 3px;
+    border: 1px solid rgba(216, 179, 106, 0.44);
+    background: rgba(216, 179, 106, 0.12);
+    color: var(--ng-gold-bright);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background-color 0.16s var(--ng-ease), border-color 0.16s var(--ng-ease);
+  }
+  .kb-btn.small { min-width: 64px; padding: 4px 8px; font-size: 12px; }
+  .kb-btn:hover {
+    background: rgba(216, 179, 106, 0.24);
+    border-color: var(--ng-gold-bright);
+  }
+  .kb-btn.is-capturing {
+    border-color: #f0516e;
+    background: rgba(201, 42, 66, 0.28);
+    color: #fff;
+  }
+
+  .kb-skills-label {
+    margin: 14px 0 8px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--ng-muted);
+  }
+  .kb-skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .kb-skill-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(12, 9, 20, 0.62);
+    font-size: 12.5px;
+    color: var(--ng-muted);
+  }
+
+  .set-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+  }
+
+  /* ---------------- 游戏 CG 与敌方图鉴 ---------------- */
+
+  .gal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .gal-summary {
+    font-size: 13.5px;
+    color: var(--ng-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .gal-summary b { color: var(--ng-gold-bright); font-size: 15px; }
+  .gal-tip { font-size: 12px; color: rgba(158, 149, 174, 0.72); }
+
+  .gal-group-title {
+    margin: 16px 0 10px;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 14.5px;
+    letter-spacing: 0.2em;
+    color: var(--ng-gold);
+  }
+
+  .cg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .cg-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(216, 179, 106, 0.24);
+    background: rgba(12, 9, 20, 0.88);
+    color: var(--ng-ink);
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.2s var(--ng-ease), border-color 0.2s var(--ng-ease);
+  }
+  .cg-card.is-open:hover {
+    transform: translateY(-3px);
+    border-color: var(--ng-gold-bright);
+  }
+  .cg-card.is-locked { opacity: 0.68; }
+  .cg-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #08060f;
+    overflow: hidden;
+  }
+  .cg-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .cg-seal {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: radial-gradient(circle at 50% 45%, rgba(139, 76, 230, 0.14), rgba(6, 5, 11, 0.96));
+    color: rgba(216, 179, 106, 0.56);
+  }
+  .cg-seal span { font-size: 22px; }
+  .cg-seal i { font-style: normal; font-size: 11.5px; letter-spacing: 0.18em; }
+  .cg-meta {
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cg-tag {
+    font-family: Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: rgba(216, 179, 106, 0.72);
+  }
+  .cg-meta b { font-size: 14px; color: var(--ng-gold-bright); }
+  .cg-meta small { font-size: 11.5px; line-height: 1.45; color: var(--ng-muted); }
+
+  /* 敌方图鉴卡片 */
+  .enemy-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .enemy-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(216, 179, 106, 0.24);
+    background: rgba(12, 9, 20, 0.9);
+    color: var(--ng-ink);
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.2s var(--ng-ease), border-color 0.2s var(--ng-ease);
+  }
+  .enemy-card.is-open:hover {
+    transform: translateY(-3px);
+    border-color: var(--ng-gold-bright);
+  }
+  .enemy-card.is-locked { opacity: 0.62; }
+  .ec-art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: #08060f;
+    overflow: hidden;
+  }
+  .ec-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .ec-unknown {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: radial-gradient(circle at 50% 42%, rgba(139, 76, 230, 0.14), rgba(6, 5, 11, 0.98));
+    color: rgba(158, 149, 174, 0.56);
+  }
+  .ec-unknown span { font-family: Georgia, serif; font-size: 32px; color: rgba(216, 179, 106, 0.45); }
+  .ec-unknown i { font-style: normal; font-size: 11px; letter-spacing: 0.16em; }
+  .ec-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 2px 7px;
+    border-radius: 2px;
+    background: rgba(7, 5, 13, 0.82);
+    border: 1px solid rgba(216, 179, 106, 0.36);
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ng-gold-bright);
+  }
+  .enemy-card.c-red .ec-badge { color: #f08a82; }
+  .ec-foot {
+    padding: 9px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ec-foot b { font-size: 13.5px; color: var(--ng-ink); }
+  .ec-foot span { font-size: 11.5px; color: var(--ng-muted); font-variant-numeric: tabular-nums; }
+
+  /* CG & 图鉴全屏灯箱 */
+  .cg-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 68;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .cg-lb-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 2, 7, 0.92);
+    backdrop-filter: blur(12px);
+  }
+  .cg-lb-box {
+    position: relative;
+    z-index: 1;
+    width: min(1040px, 94vw);
+    max-height: 92vh;
+  }
+  .cglb-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: rgba(11, 8, 19, 0.96);
+    border: 1px solid rgba(216, 179, 106, 0.38);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .cglb-media {
+    width: 100%;
+    max-height: 68vh;
+    background: #050409;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cglb-media img {
+    width: 100%;
+    max-height: 68vh;
+    object-fit: contain;
+    display: block;
+  }
+  .cglb-info {
+    padding: 16px 24px 20px;
+    border-top: 1px solid rgba(216, 179, 106, 0.16);
+  }
+  .cglb-tag {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    color: var(--ng-gold);
+  }
+  .cglb-info h3 {
+    margin: 4px 0 8px;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 20px;
+    color: var(--ng-gold-bright);
+    letter-spacing: 0.14em;
+  }
+  .cglb-zh { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ng-ink); }
+  .cglb-en { margin: 4px 0 0; font-size: 12px; color: var(--ng-muted); font-style: italic; }
+
+  .cglb-close,
+  .cglb-nav {
+    position: absolute;
+    z-index: 4;
+    border: 1px solid rgba(216, 179, 106, 0.42);
+    background: rgba(8, 6, 14, 0.78);
+    color: var(--ng-gold-bright);
+    cursor: pointer;
+  }
+  .cglb-close {
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 3px;
+    font-size: 16px;
+  }
+  .cglb-nav {
+    top: 40%;
+    width: 40px;
+    height: 54px;
+    font-size: 26px;
+    border-radius: 3px;
+  }
+  .cglb-nav.prev { left: 12px; }
+  .cglb-nav.next { right: 12px; }
+  .cglb-close:hover,
+  .cglb-nav:hover {
+    background: rgba(201, 42, 66, 0.34);
+    border-color: var(--ng-gold-bright);
+  }
+
+  .cglb-enemy {
+    position: relative;
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px;
+    background: rgba(12, 9, 22, 0.97);
+    border: 1px solid rgba(216, 179, 106, 0.4);
+    border-radius: 4px;
+  }
+  .cglb-en-img {
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid rgba(216, 179, 106, 0.32);
+    aspect-ratio: 3 / 4;
+    background: #06040b;
+  }
+  .cglb-en-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cglb-en-body h3 {
+    margin: 6px 0 10px;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 26px;
+    color: var(--ng-gold-bright);
+    letter-spacing: 0.14em;
+  }
+  .cglb-en-flavor {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: #d6cae6;
+    font-style: italic;
+  }
+  .cglb-en-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .cglb-en-stats > div {
+    padding: 10px;
+    border-radius: 3px;
+    border: 1px solid rgba(216, 179, 106, 0.18);
+    background: rgba(255, 255, 255, 0.03);
+    text-align: center;
+  }
+  .cglb-en-stats span { display: block; font-size: 11px; color: var(--ng-muted); }
+  .cglb-en-stats b { display: block; margin-top: 4px; font-size: 18px; color: var(--ng-gold-bright); font-variant-numeric: tabular-nums; }
+  .cglb-en-sec { margin-bottom: 12px; }
+  .cglb-en-sec b { display: block; font-size: 12.5px; letter-spacing: 0.14em; color: var(--ng-gold); margin-bottom: 4px; }
+  .cglb-en-sec p { margin: 0; font-size: 13.5px; line-height: 1.65; color: #dcd4e8; }
+
+  /* ---------------- 成就预留殿堂 ---------------- */
+
+  .ach-banner {
+    text-align: center;
+    padding: 18px 16px 22px;
+    border-bottom: 1px solid rgba(216, 179, 106, 0.16);
+    margin-bottom: 18px;
+  }
+  .ach-crest {
+    font-size: 32px;
+    color: var(--ng-gold);
+    margin-bottom: 8px;
+  }
+  .ach-banner h3 {
+    margin: 0 0 8px;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 20px;
+    letter-spacing: 0.2em;
+    color: var(--ng-gold-bright);
+  }
+  .ach-banner p { margin: 0; font-size: 13px; color: var(--ng-muted); }
+
+  .ach-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ach-item {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 4px;
+    border: 1px dashed rgba(216, 179, 106, 0.24);
+    background: rgba(12, 9, 20, 0.72);
+    opacity: 0.78;
+  }
+  .ach-seal {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(216, 179, 106, 0.34);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ng-gold);
+  }
+  .ach-text b { font-size: 14.5px; color: var(--ng-ink); }
+  .ach-text p { margin: 3px 0 0; font-size: 12.5px; color: var(--ng-muted); }
+  .ach-state {
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    color: rgba(158, 149, 174, 0.78);
+  }
+
+  /* ---------------- 结束游戏：暂别王座谢幕页 ---------------- */
+
+  .farewell-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 75;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 42%, rgba(92, 42, 138, 0.22), rgba(5, 4, 10, 0.98) 72%),
+      #05040a;
+  }
+  .fw-card {
+    max-width: 460px;
+    padding: 40px 34px;
+    text-align: center;
+    border: 1px solid rgba(216, 179, 106, 0.36);
+    background: rgba(12, 9, 21, 0.9);
+    border-radius: 4px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+  }
+  .fw-crest { font-size: 32px; color: var(--ng-gold); margin-bottom: 10px; }
+  .fw-card h2 {
+    margin: 0;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 28px;
+    letter-spacing: 0.32em;
+    color: var(--ng-gold-bright);
+  }
+  .fw-en {
+    margin-top: 6px;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 0.42em;
+    color: var(--ng-muted);
+  }
+  .fw-card p {
+    margin: 18px 0 26px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #d6cee2;
+  }
+
+  /* ---------------- 响应式适配（平板与 390×844 手机） ---------------- */
+
+  @media (max-width: 960px) {
+    .ts-stage {
+      width: 40vw;
+      right: 20px;
+      opacity: 0.72;
+    }
+    .ts-left {
+      width: min(460px, 64vw);
+      padding: 28px 28px 22px;
+    }
+    .diff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .partner-grid { grid-template-columns: 1fr; }
+    .hotseat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .enemy-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cglb-enemy { grid-template-columns: 1fr; max-height: 86vh; overflow-y: auto; }
+    .cglb-en-img { max-width: 240px; margin: 0 auto; }
+  }
+
+  @media (max-width: 680px) {
+    .ts-bg {
+      background-position: 74% 18%;
+      filter: brightness(0.76) saturate(1.06);
+    }
+    .ts-vignette {
+      background:
+        linear-gradient(180deg, rgba(6, 5, 12, 0.76) 0%, rgba(6, 5, 12, 0.44) 36%, rgba(6, 5, 12, 0.86) 72%, rgba(5, 4, 10, 0.96) 100%);
+    }
+    .ts-stage { display: none; }
+    .ts-left {
+      width: 100%;
+      padding: 26px 22px 20px;
+    }
+    .ts-title { font-size: 40px; }
+    .ts-item { max-width: none; padding: 9px 10px 9px 12px; }
+    .ts-item .ts-label { font-size: 18px; }
+    .ts-item .ts-sub { max-width: 190px; font-size: 11px; }
+    .ts-modal { padding: 10px; }
+    .ts-modal-shell,
+    .ts-modal-shell.is-wide { width: 100%; max-height: 92vh; }
+    .tm-head { padding: 14px 16px; }
+    .tm-title { font-size: 18px; }
+    .tm-body { padding: 16px; }
+    .diff-grid { grid-template-columns: 1fr; }
+    .diff-card { min-height: 0; }
+    .sv-slot { grid-template-columns: 1fr; gap: 10px; }
+    .sv-actions { justify-content: flex-end; }
+    .help-layout { grid-template-columns: 1fr; gap: 14px; }
+    .help-nav {
+      flex-direction: row;
+      overflow-x: auto;
+      border-right: 0;
+      border-bottom: 1px solid rgba(216, 179, 106, 0.16);
+      padding-right: 0;
+      padding-bottom: 10px;
+    }
+    .help-tab { flex: 0 0 auto; padding: 7px 10px; }
+    .rule-suits,
+    .rule-keys,
+    .kb-grid,
+    .kb-skills-grid { grid-template-columns: 1fr; }
+    .set-row { flex-direction: column; align-items: stretch; gap: 10px; }
+    .set-control { min-width: 0; }
+    .cg-grid { grid-template-columns: 1fr; }
+    .enemy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .comic-skip-top { top: 14px; right: 14px; padding: 6px 12px; font-size: 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ts-bg,
+    .dg-core { animation: none !important; }
+    .ts-modal-shell { animation: none !important; }
+  }
 </style>
 </head>
-<body>
+<body class="in-title">
 <div id="voidBg"></div>
 <div id="voidFlash"></div>
+
+<!-- ============================ 绯夜哥特 · 全屏开始界面 ============================ -->
+<div id="titleScreen" class="title-screen" aria-label="弑君者开始界面">
+  <div class="ts-bg" aria-hidden="true"></div>
+  <div class="ts-vignette" aria-hidden="true"></div>
+  <canvas id="tsParticles" class="ts-particles" aria-hidden="true"></canvas>
+
+  <!-- 左侧：精雕主标题与 7 项大作级无框哥特菜单 -->
+  <div class="ts-left">
+    <header class="ts-brand">
+      <div class="ts-crest" aria-hidden="true">
+        <svg viewBox="0 0 220 34" width="220" height="34" fill="none">
+          <path d="M6 17H74M146 17H214" stroke="url(#goldLine)" stroke-width="1" stroke-opacity="0.72"/>
+          <path d="M90 24L95 11L104 18L110 6L116 18L125 11L130 24Z" stroke="#e4c279" stroke-width="1.35" fill="rgba(216,179,106,0.12)"/>
+          <path d="M88 26.5H132" stroke="#c99c4e" stroke-width="1.2"/>
+          <path d="M110 2L112.5 5.5L110 9L107.5 5.5Z" fill="#d93b52"/>
+          <path d="M77 17L82 13.5L87 17L82 20.5Z" fill="#d8b36a" fill-opacity="0.75"/>
+          <path d="M133 17L138 13.5L143 17L138 20.5Z" fill="#d8b36a" fill-opacity="0.75"/>
+          <defs>
+            <linearGradient id="goldLine" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#d8b36a" stop-opacity="0"/>
+              <stop offset="0.35" stop-color="#d8b36a" stop-opacity="0.9"/>
+              <stop offset="0.65" stop-color="#d8b36a" stop-opacity="0.9"/>
+              <stop offset="1" stop-color="#d8b36a" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h1 class="ts-title">弑 君 者</h1>
+      <div class="ts-en">R E G I C I D E</div>
+      <p class="ts-tagline">十二王座沉沦暗夜，以扑克为刃——斩落，抑或唤醒。</p>
+    </header>
+
+    <nav class="ts-menu" id="tsMenu" aria-label="主菜单">
+      <button type="button" class="ts-item is-primary" data-ts-action="start">
+        <span class="ts-mark" aria-hidden="true">◆</span>
+        <span class="ts-label">开始游戏</span>
+        <span class="ts-sub">NEW JOURNEY</span>
+      </button>
+      <button type="button" class="ts-item" data-ts-action="load" id="tsBtnLoad">
+        <span class="ts-mark" aria-hidden="true">◇</span>
+        <span class="ts-label">读取存档</span>
+        <span class="ts-sub" id="tsLoadMeta">CONTINUE</span>
+      </button>
+      <button type="button" class="ts-item" data-ts-action="help">
+        <span class="ts-mark" aria-hidden="true">◇</span>
+        <span class="ts-label">帮助</span>
+        <span class="ts-sub">RULES &amp; LORE</span>
+      </button>
+      <button type="button" class="ts-item" data-ts-action="settings">
+        <span class="ts-mark" aria-hidden="true">◇</span>
+        <span class="ts-label">游戏设置</span>
+        <span class="ts-sub">SETTINGS</span>
+      </button>
+      <button type="button" class="ts-item" data-ts-action="gallery">
+        <span class="ts-mark" aria-hidden="true">◇</span>
+        <span class="ts-label">游戏 CG</span>
+        <span class="ts-sub" id="tsGalleryMeta">ARCHIVE</span>
+      </button>
+      <button type="button" class="ts-item is-muted" data-ts-action="achievements">
+        <span class="ts-mark" aria-hidden="true">◇</span>
+        <span class="ts-label">成就</span>
+        <span class="ts-sub">COMING SOON</span>
+      </button>
+      <button type="button" class="ts-item is-exit" data-ts-action="exit">
+        <span class="ts-mark" aria-hidden="true">◇</span>
+        <span class="ts-label">结束游戏</span>
+        <span class="ts-sub">LEAVE THRONE</span>
+      </button>
+    </nav>
+
+    <footer class="ts-foot">
+      <span>方向键 / 鼠标选择</span>
+      <span class="ts-sep">·</span>
+      <span id="tsSettingKeyHint">按 O 呼出设置</span>
+    </footer>
+  </div>
+</div>
+
+<!-- 二级全屏哥特弹层（难度 / 模式 / 存档 / 帮助 / 设置 / CG & 图鉴 / 成就） -->
+<div id="titleModal" class="ts-modal" style="display:none;" role="dialog" aria-modal="true">
+  <div class="ts-modal-backdrop" id="tsModalBackdrop"></div>
+  <div class="ts-modal-shell" id="tsModalShell"></div>
+</div>
+
+<!-- CG 高清灯箱 -->
+<div id="cgLightbox" class="cg-lightbox" style="display:none;" role="dialog" aria-modal="true">
+  <div class="cg-lb-backdrop" id="cgLbBackdrop"></div>
+  <div class="cg-lb-box" id="cgLbBox"></div>
+</div>
+
+<!-- 结束游戏 · 暂别王座谢幕页 -->
+<div id="farewellScreen" class="farewell-screen" style="display:none;" role="dialog" aria-modal="true" aria-label="暂别王座">
+  <div class="fw-card">
+    <div class="fw-crest">✶</div>
+    <h2>暂 别 王 座</h2>
+    <div class="fw-en">FAREWELL, REGICIDE</div>
+    <p>夜幕低垂，王座厅的烛火已为您留盏。感谢游玩《弑君者》，您现在可以安全关闭此页面。</p>
+    <button type="button" class="btn primary" id="fwReturnBtn">重返王座大厅</button>
+  </div>
+</div>
+
+<!-- ============================ 对局主界面 ============================ -->
 <div id="app">
   <header class="topbar">
     <div class="brand">
@@ -1000,6 +2790,9 @@
     <button class="btn small" id="btnFx" title="演出速度（×1 / ×2 / ×4）">演 ×1</button>
     <button class="btn small" id="btnSkills">技能</button>
     <button class="btn small" id="btnRules">规则</button>
+    <button class="btn small" id="btnSave">存档</button>
+    <button class="btn small" id="btnSettings" title="游戏设置">设置</button>
+    <button class="btn small" id="btnTitleMenu" title="返回开始界面">主菜单</button>
     <button class="btn small" id="btnRestart">重开</button>
   </header>
 
@@ -1075,6 +2868,7 @@
 <button class="btn small" id="endBtn">结 算</button>
 
 <div class="comic" id="comic">
+  <button type="button" class="comic-skip-top" id="comicSkipTop" aria-label="跳过开幕剧情">SKIP 跳过 ▸</button>
   <img class="comic-img" id="comicImg" alt="" draggable="false">
   <div class="comic-shade"></div>
   <div class="comic-caption">
@@ -1083,13 +2877,12 @@
       <span class="comic-page" id="comicPage">1 / 6</span>
       <div class="comic-dots" id="comicDots"></div>
       <div class="comic-actions">
-        <button class="btn small" id="comicSkip">跳过</button>
+        <button class="btn small" id="comicSkip">SKIP</button>
         <button class="btn primary" id="comicNext">继续</button>
       </div>
     </div>
   </div>
 </div>
-
 
 <script>
 (function () {
@@ -1253,6 +3046,847 @@
     if (p && hasUpgrade('cheater', p) && sides < 8) sides = 8;
     return 1 + Math.floor(Math.random() * sides);
   }
+
+  // >>> js/settings.js
+  var Settings = (function () {
+    var STORAGE_KEY = 'regicide_settings_v1';
+
+    var DEFAULT_KEYS = {
+      play: 'Enter',
+      hit: 'Space',
+      pass: 'KeyP',
+      cancel: 'Escape',
+      settings: 'KeyO',
+      skills: [
+        'Digit1', 'Digit2', 'Digit3',
+        'Digit4', 'Digit5', 'Digit6',
+        'Digit7', 'Digit8', 'Digit9'
+      ]
+    };
+
+    var KEY_LABELS = {
+      play: '打出选牌',
+      hit: '弃牌承伤',
+      pass: '让过回合',
+      cancel: '取消选牌',
+      settings: '打开 / 关闭设置'
+    };
+
+    function defaultData() {
+      return {
+        bgmVol: 80,
+        bgmMuted: false,
+        sfxVol: 85,
+        sfxMuted: false,
+        voiceVol: 90,
+        voiceMuted: false,
+        fxRate: 1,
+        keys: {
+          play: DEFAULT_KEYS.play,
+          hit: DEFAULT_KEYS.hit,
+          pass: DEFAULT_KEYS.pass,
+          cancel: DEFAULT_KEYS.cancel,
+          settings: DEFAULT_KEYS.settings,
+          skills: DEFAULT_KEYS.skills.slice()
+        }
+      };
+    }
+
+    function clampVol(v, fallback) {
+      var n = Number(v);
+      if (isNaN(n)) return fallback;
+      return Math.max(0, Math.min(100, Math.round(n)));
+    }
+
+    function load() {
+      var d = defaultData();
+      try {
+        if (typeof window === 'undefined' || !window.localStorage) return d;
+        var raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            d.bgmVol = clampVol(parsed.bgmVol, d.bgmVol);
+            d.bgmMuted = !!parsed.bgmMuted;
+            d.sfxVol = clampVol(parsed.sfxVol, d.sfxVol);
+            d.sfxMuted = !!parsed.sfxMuted;
+            d.voiceVol = clampVol(parsed.voiceVol, d.voiceVol);
+            d.voiceMuted = !!parsed.voiceMuted;
+            if (parsed.fxRate === 1 || parsed.fxRate === 2 || parsed.fxRate === 4) {
+              d.fxRate = parsed.fxRate;
+            }
+            if (parsed.keys && typeof parsed.keys === 'object') {
+              ['play', 'hit', 'pass', 'cancel', 'settings'].forEach(function (k) {
+                if (typeof parsed.keys[k] === 'string' && parsed.keys[k]) {
+                  d.keys[k] = parsed.keys[k];
+                }
+              });
+              if (Array.isArray(parsed.keys.skills)) {
+                for (var i = 0; i < 9; i++) {
+                  if (typeof parsed.keys.skills[i] === 'string' && parsed.keys.skills[i]) {
+                    d.keys.skills[i] = parsed.keys.skills[i];
+                  }
+                }
+              }
+            }
+          }
+        } else {
+          // 兼容旧版演出速度键
+          var oldRate = Number(window.localStorage.getItem('regicide_fx_rate'));
+          if (oldRate === 1 || oldRate === 2 || oldRate === 4) d.fxRate = oldRate;
+        }
+      } catch (e) {}
+      return d;
+    }
+
+    var state = load();
+
+    function save() {
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          window.localStorage.setItem('regicide_fx_rate', String(state.fxRate));
+        }
+      } catch (e) {}
+    }
+
+    function applyToRuntime() {
+      if (typeof Sound !== 'undefined' && Sound) {
+        if (typeof Sound.setBgmVolume === 'function') Sound.setBgmVolume(state.bgmVol / 100);
+        if (typeof Sound.setSfxVolume === 'function') Sound.setSfxVolume(state.sfxVol / 100);
+        if (typeof Sound.setVoiceVolume === 'function') Sound.setVoiceVolume(state.voiceVol / 100);
+        if (typeof Sound.setBgm === 'function') Sound.setBgm(!state.bgmMuted);
+        if (typeof Sound.setSfx === 'function') Sound.setSfx(!state.sfxMuted);
+        if (typeof Sound.setVoice === 'function') Sound.setVoice(!state.voiceMuted);
+      }
+      if (typeof FX !== 'undefined' && FX && typeof FX.setRate === 'function') {
+        FX.setRate(state.fxRate);
+      }
+      syncTopbarButtons();
+    }
+
+    function syncTopbarButtons() {
+      if (!HAS_DOM) return;
+      var bb = document.getElementById('btnBgm');
+      if (bb) bb.classList.toggle('off', state.bgmMuted || state.bgmVol === 0);
+      var bsx = document.getElementById('btnSfx');
+      if (bsx) bsx.classList.toggle('off', state.sfxMuted || state.sfxVol === 0);
+      var bfx = document.getElementById('btnFx');
+      if (bfx) bfx.textContent = '演 ×' + state.fxRate;
+    }
+
+    function formatKeyCode(code) {
+      if (!code) return '未绑定';
+      if (code === 'Space') return 'Space';
+      if (code === 'Enter' || code === 'NumpadEnter') return 'Enter';
+      if (code === 'Escape') return 'Esc';
+      if (code === 'Tab') return 'Tab';
+      if (code === 'Backspace') return 'Backspace';
+      if (code === 'ArrowUp') return '↑';
+      if (code === 'ArrowDown') return '↓';
+      if (code === 'ArrowLeft') return '←';
+      if (code === 'ArrowRight') return '→';
+      if (code === 'Backquote') return '`';
+      if (code === 'Minus') return '-';
+      if (code === 'Equal') return '=';
+      if (code === 'BracketLeft') return '[';
+      if (code === 'BracketRight') return ']';
+      if (code === 'Semicolon') return ';';
+      if (code === 'Quote') return "'";
+      if (code === 'Comma') return ',';
+      if (code === 'Period') return '.';
+      if (code === 'Slash') return '/';
+      if (code.indexOf('Key') === 0) return code.slice(3);
+      if (code.indexOf('Digit') === 0) return code.slice(5);
+      if (code.indexOf('Numpad') === 0) return 'Num ' + code.slice(6);
+      return code;
+    }
+
+    function eventCode(e) {
+      if (!e) return '';
+      if (e.code) return e.code;
+      // 兼容极少数不提供 e.code 的合成事件
+      var k = e.key || '';
+      if (k === ' ') return 'Space';
+      if (k === 'Enter') return 'Enter';
+      if (k === 'Escape') return 'Escape';
+      if (/^[a-zA-Z]$/.test(k)) return 'Key' + k.toUpperCase();
+      if (/^[0-9]$/.test(k)) return 'Digit' + k;
+      return k;
+    }
+
+    function matches(e, action) {
+      var code = eventCode(e);
+      if (!code) return false;
+      var bound = state.keys[action];
+      if (!bound) return false;
+      if (bound === 'Enter' && code === 'NumpadEnter') return true;
+      return code === bound;
+    }
+
+    function matchSkillIndex(e) {
+      var code = eventCode(e);
+      if (!code) return -1;
+      var arr = state.keys.skills || [];
+      for (var i = 0; i < arr.length; i++) {
+        if (arr[i] === code) return i;
+      }
+      return -1;
+    }
+
+    function findConflict(code, ignoreTarget) {
+      var actions = ['play', 'hit', 'pass', 'cancel', 'settings'];
+      for (var i = 0; i < actions.length; i++) {
+        var a = actions[i];
+        if (ignoreTarget === a) continue;
+        if (state.keys[a] === code) return { target: a, label: KEY_LABELS[a] };
+      }
+      for (var s = 0; s < 9; s++) {
+        var tk = 'skill_' + s;
+        if (ignoreTarget === tk) continue;
+        if (state.keys.skills[s] === code) return { target: tk, label: '主动技能 ' + (s + 1) };
+      }
+      return null;
+    }
+
+    function setKey(target, code) {
+      if (!code) return { ok: false, reason: '无效按键' };
+      // 允许 play 与 hit 共用同一键位（不同阶段互不冲突），其余键位自动互换避免冲突
+      var conflict = findConflict(code, target);
+      var swapped = null;
+      if (conflict) {
+        var allowSame = (target === 'play' && conflict.target === 'hit') ||
+                        (target === 'hit' && conflict.target === 'play');
+        if (!allowSame) {
+          // 把旧键位换给冲突项
+          var prev = getKey(target);
+          if (conflict.target.indexOf('skill_') === 0) {
+            var ci = Number(conflict.target.slice(6));
+            state.keys.skills[ci] = prev;
+          } else {
+            state.keys[conflict.target] = prev;
+          }
+          swapped = conflict.label;
+        }
+      }
+      if (target.indexOf('skill_') === 0) {
+        var idx = Number(target.slice(6));
+        if (idx >= 0 && idx < 9) state.keys.skills[idx] = code;
+      } else if (KEY_LABELS[target]) {
+        state.keys[target] = code;
+      }
+      save();
+      return { ok: true, swapped: swapped };
+    }
+
+    function getKey(target) {
+      if (target.indexOf('skill_') === 0) {
+        var idx = Number(target.slice(6));
+        return state.keys.skills[idx] || '';
+      }
+      return state.keys[target] || '';
+    }
+
+    function resetKeys() {
+      state.keys = {
+        play: DEFAULT_KEYS.play,
+        hit: DEFAULT_KEYS.hit,
+        pass: DEFAULT_KEYS.pass,
+        cancel: DEFAULT_KEYS.cancel,
+        settings: DEFAULT_KEYS.settings,
+        skills: DEFAULT_KEYS.skills.slice()
+      };
+      save();
+    }
+
+    function resetAll() {
+      state = defaultData();
+      save();
+      applyToRuntime();
+    }
+
+    function setBgmVol(v) {
+      state.bgmVol = clampVol(v, state.bgmVol);
+      if (state.bgmVol > 0 && state.bgmMuted) state.bgmMuted = false;
+      save();
+      applyToRuntime();
+    }
+    function setBgmMuted(v) {
+      state.bgmMuted = !!v;
+      save();
+      applyToRuntime();
+    }
+    function setSfxVol(v) {
+      state.sfxVol = clampVol(v, state.sfxVol);
+      if (state.sfxVol > 0 && state.sfxMuted) state.sfxMuted = false;
+      save();
+      applyToRuntime();
+    }
+    function setSfxMuted(v) {
+      state.sfxMuted = !!v;
+      save();
+      applyToRuntime();
+    }
+    function setVoiceVol(v) {
+      state.voiceVol = clampVol(v, state.voiceVol);
+      if (state.voiceVol > 0 && state.voiceMuted) state.voiceMuted = false;
+      save();
+      applyToRuntime();
+    }
+    function setVoiceMuted(v) {
+      state.voiceMuted = !!v;
+      save();
+      applyToRuntime();
+    }
+    function setFxRate(v) {
+      state.fxRate = (v === 2 || v === 4) ? v : 1;
+      save();
+      applyToRuntime();
+    }
+
+    return {
+      get: function () { return state; },
+      KEY_LABELS: KEY_LABELS,
+      DEFAULT_KEYS: DEFAULT_KEYS,
+      applyToRuntime: applyToRuntime,
+      syncTopbarButtons: syncTopbarButtons,
+      formatKeyCode: formatKeyCode,
+      eventCode: eventCode,
+      matches: matches,
+      matchSkillIndex: matchSkillIndex,
+      setKey: setKey,
+      getKey: getKey,
+      resetKeys: resetKeys,
+      resetAll: resetAll,
+      setBgmVol: setBgmVol,
+      setBgmMuted: setBgmMuted,
+      setSfxVol: setSfxVol,
+      setSfxMuted: setSfxMuted,
+      setVoiceVol: setVoiceVol,
+      setVoiceMuted: setVoiceMuted,
+      setFxRate: setFxRate
+    };
+  })();
+
+  // >>> js/storage.js
+  var DIFFICULTY_LIST = [
+    {
+      id: 'easy',
+      name: '简单',
+      en: 'MERCY',
+      subtitle: '微光序曲',
+      desc: '王城的暗影尚未彻底凝实。适合初入霍普大陆的旅人熟悉花色连招与感化节奏。',
+      note: '当前先以标准平衡规则启程'
+    },
+    {
+      id: 'normal',
+      name: '普通',
+      en: 'STANDARD',
+      subtitle: '王城试炼',
+      desc: '十二位君主各怀绝技，在残酷反击与手牌枯竭的夹缝中，用默契撬动王座。',
+      note: '标准平衡体验'
+    },
+    {
+      id: 'hard',
+      name: '困难',
+      en: 'CRUEL',
+      subtitle: '绯月血战',
+      desc: '铁血与暴虐笼罩王厅，每一次失误都将付出惨痛代价。',
+      note: '独立强化曲线制作中 · 暂用标准规则'
+    },
+    {
+      id: 'despair',
+      name: '绝望',
+      en: 'D E S P A I R',
+      subtitle: '深渊凝视',
+      desc: '王座之下的低语正在吞噬一切理智与秩序。若你执意踏入，切勿回头。',
+      note: '独立深渊机制制作中 · 暂用标准规则',
+      glitch: true
+    }
+  ];
+
+  function findDifficulty(id) {
+    for (var i = 0; i < DIFFICULTY_LIST.length; i++) {
+      if (DIFFICULTY_LIST[i].id === id) return DIFFICULTY_LIST[i];
+    }
+    return DIFFICULTY_LIST[1];
+  }
+
+  /* ============================ 多槽本地存档（1 自动 + 5 手动） ============================ */
+
+  var SaveManager = (function () {
+    var STORAGE_KEY = 'regicide_saves_v1';
+    var SLOTS = [
+      { id: 'auto',  label: '自动存档', isAuto: true },
+      { id: 'slot1', label: '存档槽 1', isAuto: false },
+      { id: 'slot2', label: '存档槽 2', isAuto: false },
+      { id: 'slot3', label: '存档槽 3', isAuto: false },
+      { id: 'slot4', label: '存档槽 4', isAuto: false },
+      { id: 'slot5', label: '存档槽 5', isAuto: false }
+    ];
+
+    function readMap() {
+      try {
+        if (typeof window === 'undefined' || !window.localStorage) return {};
+        var raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return {};
+        var obj = JSON.parse(raw);
+        return (obj && typeof obj === 'object') ? obj : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function writeMap(map) {
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function pad2(n) { return n < 10 ? ('0' + n) : String(n); }
+
+    function formatTime(ts) {
+      var d = new Date(ts);
+      if (isNaN(d.getTime())) return '';
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
+        ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    }
+
+    function monarchLabelOf(g) {
+      if (!g || !g.monarch) return '王座空悬';
+      var m = g.monarch;
+      if (m.isVoid) return '✶ 邪异之源' + (m.bossPhase === 2 ? ' · 二阶段' : '');
+      var c = m.card;
+      var s = SUITS[c.suit] || { sym: '' };
+      var t = (MONARCH_TITLES[c.suit] || {})[c.rank] || '';
+      return c.rank + s.sym + ' ' + t;
+    }
+
+    function serializeGame(g) {
+      if (!g) return null;
+      var copy = {};
+      var keys = Object.keys(g);
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        if (k === 'aiTimer' || k === 'aiThinking') continue;
+        copy[k] = g[k];
+      }
+      copy.logRendered = 0;
+      return JSON.parse(JSON.stringify(copy));
+    }
+
+    function buildMeta(slotId, g) {
+      var hasAI = !!(g.players && g.players.some(function (p) { return p && p.ai; }));
+      var ts = Date.now();
+      return {
+        slotId: slotId,
+        savedAt: ts,
+        timeText: formatTime(ts),
+        difficulty: g.difficulty || 'normal',
+        defeated: g.defeated || 0,
+        monarchLabel: monarchLabelOf(g),
+        monarchHp: g.monarch ? Math.max(0, g.monarch.hp) : 0,
+        monarchMaxHp: g.monarch ? g.monarch.maxHp : 0,
+        rounds: g.rounds || 1,
+        numPlayers: g.numPlayers || (g.players ? g.players.length : 1),
+        hasAI: hasAI,
+        killCount: g.killCount || 0,
+        tameCount: g.tameCount || 0,
+        phase: g.phase || 'play'
+      };
+    }
+
+    function saveSlot(slotId) {
+      if (!HAS_DOM || !G) return { ok: false, msg: '当前没有进行中的对局' };
+      if (G.phase === 'over') return { ok: false, msg: '已结束的对局无法存档' };
+      var map = readMap();
+      var data = serializeGame(G);
+      if (!data) return { ok: false, msg: '存档序列化失败' };
+      map[slotId] = {
+        version: 1,
+        meta: buildMeta(slotId, G),
+        state: data
+      };
+      var saved = writeMap(map);
+      return saved ? { ok: true, entry: map[slotId] } : { ok: false, msg: '浏览器本地存储不可用或空间已满' };
+    }
+
+    function autoSave() {
+      if (!HAS_DOM || !G || G.phase === 'over') return false;
+      return saveSlot('auto').ok;
+    }
+
+    function listSlots() {
+      var map = readMap();
+      return SLOTS.map(function (s) {
+        var entry = map[s.id] || null;
+        return {
+          id: s.id,
+          label: s.label,
+          isAuto: s.isAuto,
+          entry: entry
+        };
+      });
+    }
+
+    function latestSave() {
+      var list = listSlots();
+      var best = null;
+      for (var i = 0; i < list.length; i++) {
+        var e = list[i].entry;
+        if (!e || !e.meta) continue;
+        if (!best || (e.meta.savedAt || 0) > (best.entry.meta.savedAt || 0)) {
+          best = list[i];
+        }
+      }
+      return best;
+    }
+
+    function hasAnySave() {
+      return !!latestSave();
+    }
+
+    function deleteSlot(slotId) {
+      var map = readMap();
+      if (map[slotId]) {
+        delete map[slotId];
+        writeMap(map);
+        return true;
+      }
+      return false;
+    }
+
+    function loadSlot(slotId) {
+      var map = readMap();
+      var entry = map[slotId];
+      if (!entry || !entry.state) return { ok: false, msg: '该存档槽为空' };
+      if (G && G.aiTimer) clearTimeout(G.aiTimer);
+
+      var restored = JSON.parse(JSON.stringify(entry.state));
+      restored.aiTimer = null;
+      restored.aiThinking = false;
+      restored.logRendered = 0;
+      if (!restored.difficulty) restored.difficulty = 'normal';
+      G = restored;
+
+      if (HAS_DOM) {
+        var logEl = document.getElementById('logList');
+        if (logEl) logEl.innerHTML = '';
+        var eb = document.getElementById('endBtn');
+        if (eb) eb.style.display = 'none';
+        if (document.body) {
+          var isVoid = !!(G.monarch && G.monarch.isVoid);
+          document.body.classList.toggle('void-mode', isVoid);
+        }
+      }
+
+      // 恢复对应音乐档位
+      var tier = 0;
+      if (G.monarch) {
+        if (G.monarch.isVoid) tier = 4;
+        else if (G.monarch.finalKing || G.defeated >= TOTAL_MONARCHS - 1) tier = 3;
+        else if (G.monarch.card && G.monarch.card.rank === 'K') tier = 2;
+        else if (G.monarch.card && G.monarch.card.rank === 'Q') tier = 1;
+      }
+      if (typeof Sound !== 'undefined' && Sound) {
+        Sound.setTier(tier);
+        Sound.startBgm();
+      }
+
+      if (typeof TitleUI !== 'undefined' && TitleUI && typeof TitleUI.enterBattle === 'function') {
+        TitleUI.enterBattle();
+      }
+      closePanel();
+      render();
+
+      if (G.upgradeChoice && G.upgradeOwner >= 0 && G.players[G.upgradeOwner] && !G.players[G.upgradeOwner].ai) {
+        openUpgradePanel();
+      } else {
+        maybeScheduleAI(900);
+      }
+      return { ok: true };
+    }
+
+    return {
+      SLOTS: SLOTS,
+      listSlots: listSlots,
+      saveSlot: saveSlot,
+      autoSave: autoSave,
+      loadSlot: loadSlot,
+      deleteSlot: deleteSlot,
+      hasAnySave: hasAnySave,
+      latestSave: latestSave
+    };
+  })();
+
+  /* ============================ CG 与敌方图鉴 ============================ */
+
+  var Gallery = (function () {
+    var STORAGE_KEY = 'regicide_gallery_v1';
+
+    var CG_ITEMS = [
+      {
+        id: 'story-1', category: 'story', title: '序章 · 四国并立',
+        tag: 'PROLOGUE I', img: 'assets/story-1.jpg',
+        caption: '霍普大陆上，曾并立着四个王国。四顶王冠，四座王座，四支守望边境的骑士团。',
+        en: 'On the continent of Hope, four kingdoms once stood side by side.',
+        hint: '观看或跳过开幕剧情后解锁'
+      },
+      {
+        id: 'story-2', category: 'story', title: '序章 · 诡异之力',
+        tag: 'PROLOGUE II', img: 'assets/story-2.jpg',
+        caption: '不知从何时起，王座上的君主们相继获得了某种诡异的力量。他们变得残暴而强大，不再守护国民。',
+        en: 'One by one, the rulers on those thrones gained a strange and terrible power.',
+        hint: '观看或跳过开幕剧情后解锁'
+      },
+      {
+        id: 'story-3', category: 'story', title: '序章 · 黑暗蔓延',
+        tag: 'PROLOGUE III', img: 'assets/story-3.jpg',
+        caption: '黑暗的力量在王城内蔓延。国王、王后、骑士，一个接一个，被同一种力量侵蚀。',
+        en: 'King, queen, and knight — one after another, they were consumed by the same power.',
+        hint: '观看或跳过开幕剧情后解锁'
+      },
+      {
+        id: 'story-4', category: 'story', title: '序章 · 狼烟初燃',
+        tag: 'PROLOGUE IV', img: 'assets/story-4.jpg',
+        caption: '几个王国幸存的民众纷纷远离王城。他们放下隔阂、彼此联手，想要燃起反抗的狼烟。',
+        en: 'Setting aside old divides, the survivors joined hands and lit the beacon of rebellion.',
+        hint: '观看或跳过开幕剧情后解锁'
+      },
+      {
+        id: 'story-5', category: 'story', title: '序章 · 黑暗同盟',
+        tag: 'PROLOGUE V', img: 'assets/story-5.jpg',
+        caption: '而君主们也已结成同盟——一切胆敢反抗的人，都将被无情斩杀。',
+        en: 'And the rulers formed an alliance of their own. Anyone who dared resist would be cut down.',
+        hint: '观看或跳过开幕剧情后解锁'
+      },
+      {
+        id: 'story-6', category: 'story', title: '序章 · 迈入王城',
+        tag: 'PROLOGUE VI', img: 'assets/story-6.jpg',
+        caption: '能力各异的勇士们再次迈入王城，誓将黑暗君主们斩落王座——又或许是，唤醒？',
+        en: 'Warriors entered the royal city once more, sworn to strike the dark rulers — or to wake them?',
+        hint: '观看或跳过开幕剧情后解锁'
+      },
+      {
+        id: 'end-happy', category: 'ending', title: '君民同心',
+        tag: 'HAPPY END', img: 'assets/end-happy.jpg',
+        caption: '勇士们竭力帮助黑暗君主们找回了理智，清醒的君主们也毅然加入了反抗的队伍。邪异之源倒下了。',
+        en: 'Every fallen monarch awakened, and together they shattered the source of darkness.',
+        hint: '以零击杀感化全部十二位君主，并击败王座之下的邪异之源'
+      },
+      {
+        id: 'end-true', category: 'ending', title: '重归和平',
+        tag: 'TRUE END', img: 'assets/end-true.jpg',
+        caption: '你们杀死了不知悔改的家伙，也带回了能够劝回来的人。王城中的邪异之物散为飞灰，秩序终会回归。',
+        en: 'The entity beneath the throne turned to ash. Order will return to Hope.',
+        hint: '击杀数不超过 2 位时引出并击败终极 BOSS「邪异之源」'
+      },
+      {
+        id: 'end-normal', category: 'ending', title: '混乱时代',
+        tag: 'NORMAL END', img: 'assets/end-normal.jpg',
+        caption: '你们终于推翻了黑暗统治，但众多人争抢王位，“黑暗君主”仍在不断出现，没有人知道原因。',
+        en: 'The dark rulers fell, yet chaos claimed the thrones once more.',
+        hint: '击败十二位君主，且击杀数介于 3 至 8 位之间'
+      },
+      {
+        id: 'end-bad', category: 'ending', title: '弑君者',
+        tag: 'BAD END', img: 'assets/end-bad.jpg',
+        caption: '王冠掉在台阶上，血浸透了地毯。你们是“弑君者”，却成为了新的黑暗君主，等待下一批“弑君者”。',
+        en: 'You slew the dark rulers, only to inherit the whispers of the throne.',
+        hint: '以冷酷的杀戮推翻十二位君主（击杀数 ≥ 9）'
+      },
+      {
+        id: 'end-fear', category: 'ending', title: '未知的恐惧',
+        tag: 'BAD END', img: 'assets/end-fear.jpg',
+        caption: '诡异的生物遮天蔽日，勇士们一个接一个倒下。霍普大陆的地图上，王城区域逐渐被涂黑。',
+        en: 'No one knows how many fell inside the throne hall that night.',
+        hint: '直面「邪异之源」并倒在其无尽的反击之下'
+      }
+    ];
+
+    var ENEMY_ITEMS = (function () {
+      var list = [];
+      var ranks = [
+        { rank: 'J', group: 'J', groupName: '骑士团 · JACK', hp: 20, atk: 10 },
+        { rank: 'Q', group: 'Q', groupName: '王后殿 · QUEEN', hp: 30, atk: 15 },
+        { rank: 'K', group: 'K', groupName: '王座厅 · KING', hp: 40, atk: 20 }
+      ];
+      var suits = ['S', 'H', 'D', 'C'];
+      ranks.forEach(function (rk) {
+        suits.forEach(function (st) {
+          var sObj = SUITS[st];
+          list.push({
+            id: st + rk.rank,
+            group: rk.group,
+            groupName: rk.groupName,
+            suit: st,
+            rank: rk.rank,
+            name: (MONARCH_TITLES[st] || {})[rk.rank] || (rk.rank + sObj.sym),
+            img: 'assets/boss-' + st + rk.rank + '.jpg',
+            hp: rk.hp,
+            atk: rk.atk,
+            immune: '免疫 ' + sObj.sym + ' ' + sObj.name + '技能（' + sObj.desc + '）',
+            flavor: MONARCH_FLAVOR[st] || '',
+            mechanics: '第 9 位起血量递增；最终国王获得生命 ×1.2、反击 ×1.5 加成。伤害恰好归零可将其感化收为战利品。'
+          });
+        });
+      });
+      list.push({
+        id: 'V0',
+        group: 'V',
+        groupName: '深渊终焉 · VOID',
+        suit: 'V',
+        rank: '✶',
+        name: '邪异之源 · 初现',
+        img: 'assets/boss-V0.jpg',
+        hp: 100,
+        atk: 25,
+        immune: '免疫所有花色效果 · 受伤减半',
+        flavor: MONARCH_FLAVOR.V,
+        mechanics: '击杀 ≤ 2 位君主时于第 12 位倒下后苏醒。每 2 回合吞噬全部护盾并令反击 +5；两张小丑牌可逐层剥除其外壳。'
+      });
+      list.push({
+        id: 'V1',
+        group: 'V',
+        groupName: '深渊终焉 · VOID',
+        suit: 'V',
+        rank: '✶',
+        name: '邪异之源 · 暴怒觉醒',
+        img: 'assets/boss-V1.jpg',
+        hp: 100,
+        atk: 35,
+        immune: '花色全免疫重塑 · 减伤破裂',
+        flavor: '双层外壳尽碎之时，王座之下的深渊彻底睁开了眼睛。',
+        mechanics: '两层护壳被撕碎或生命跌入阈值后进入暴怒二阶段：每回合都会吞盾并令反击 +5，花色效果被压制一半（梅花 ×1.5）。'
+      });
+      return list;
+    })();
+
+    function load() {
+      var base = { cg: {}, enemies: {} };
+      try {
+        if (typeof window === 'undefined' || !window.localStorage) return base;
+        var raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          var p = JSON.parse(raw);
+          if (p && typeof p === 'object') {
+            base.cg = (p.cg && typeof p.cg === 'object') ? p.cg : {};
+            base.enemies = (p.enemies && typeof p.enemies === 'object') ? p.enemies : {};
+          }
+        }
+        // 兼容此前已看过开幕剧情的玩家
+        if (window.localStorage.getItem('regicide_intro_seen') === '1') {
+          for (var i = 1; i <= 6; i++) base.cg['story-' + i] = true;
+        }
+      } catch (e) {}
+      return base;
+    }
+
+    var state = load();
+
+    function save() {
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+      } catch (e) {}
+    }
+
+    function unlockCG(id) {
+      if (!HAS_DOM || !id) return;
+      if (!state.cg[id]) {
+        state.cg[id] = true;
+        save();
+      }
+    }
+
+    function unlockStoryAll() {
+      if (!HAS_DOM) return;
+      var changed = false;
+      for (var i = 1; i <= 6; i++) {
+        var k = 'story-' + i;
+        if (!state.cg[k]) { state.cg[k] = true; changed = true; }
+      }
+      if (changed) save();
+    }
+
+    function unlockEnding(type) {
+      if (!HAS_DOM || !type) return;
+      unlockCG('end-' + type);
+    }
+
+    function recordEnemySeen(id) {
+      if (!HAS_DOM || !id) return;
+      var rec = state.enemies[id];
+      if (!rec) {
+        state.enemies[id] = { seen: true, kills: 0, tames: 0 };
+        save();
+      } else if (!rec.seen) {
+        rec.seen = true;
+        save();
+      }
+    }
+
+    function recordEnemyDefeat(id, tamed) {
+      if (!HAS_DOM || !id) return;
+      var rec = state.enemies[id] || { seen: true, kills: 0, tames: 0 };
+      rec.seen = true;
+      if (tamed) rec.tames = (rec.tames || 0) + 1;
+      else rec.kills = (rec.kills || 0) + 1;
+      state.enemies[id] = rec;
+      save();
+    }
+
+    function isCGUnlocked(id) { return !!state.cg[id]; }
+    function enemyRecord(id) { return state.enemies[id] || { seen: false, kills: 0, tames: 0 }; }
+
+    function cgProgress() {
+      var n = 0;
+      for (var i = 0; i < CG_ITEMS.length; i++) if (state.cg[CG_ITEMS[i].id]) n++;
+      return { unlocked: n, total: CG_ITEMS.length };
+    }
+
+    function enemyProgress() {
+      var n = 0;
+      for (var i = 0; i < ENEMY_ITEMS.length; i++) {
+        if (state.enemies[ENEMY_ITEMS[i].id] && state.enemies[ENEMY_ITEMS[i].id].seen) n++;
+      }
+      return { unlocked: n, total: ENEMY_ITEMS.length };
+    }
+
+    return {
+      CG_ITEMS: CG_ITEMS,
+      ENEMY_ITEMS: ENEMY_ITEMS,
+      unlockCG: unlockCG,
+      unlockStoryAll: unlockStoryAll,
+      unlockEnding: unlockEnding,
+      recordEnemySeen: recordEnemySeen,
+      recordEnemyDefeat: recordEnemyDefeat,
+      isCGUnlocked: isCGUnlocked,
+      enemyRecord: enemyRecord,
+      cgProgress: cgProgress,
+      enemyProgress: enemyProgress
+    };
+  })();
+
+  /* ============================ 成就系统预留接口 ============================ */
+
+  var Achievements = (function () {
+    var PREVIEW_LIST = [
+      { id: 'pure_mercy', title: '慈悲唤醒者', desc: '全感化通关，令十二位君主悉数重拾理智。' },
+      { id: 'crimson_crown', title: '绯红弑君者', desc: '踏碎旧王的王冠，步入「弑君者」结局。' },
+      { id: 'abyss_slayer', title: '凝视深渊之人', desc: '击败王座之下的终极 BOSS「邪异之源」。' },
+      { id: 'despair_clear', title: '绝望中的微光', desc: '在「绝望」难度下通关整座王城。' }
+    ];
+    return {
+      ready: false,
+      PREVIEW_LIST: PREVIEW_LIST
+    };
+  })();
 
   // >>> js/skills.js
   /* ============================ 主动技能 ============================ */
@@ -2222,11 +4856,13 @@
   var Sound = (function () {
     var AC = (typeof window !== 'undefined') ? (window.AudioContext || window.webkitAudioContext) : null;
     var ctx = null;
-    var master = null, bgmBus = null, sfxBus = null, pluckBus = null;
+    var master = null, bgmBus = null, sfxBus = null, voiceBus = null, pluckBus = null;
     var bassBus = null, padBus = null, arpBus = null, percBus = null, leadBus = null, bellBus = null;
     var droneBus = null, voidBus = null;
 
-    var bgmEnabled = true, sfxEnabled = true;
+    var bgmEnabled = true, sfxEnabled = true, voiceEnabled = true;
+    var bgmVol = 0.8, sfxVol = 0.85, voiceVol = 0.9;
+    var BGM_BASE = 0.48, SFX_BASE = 0.78, VOICE_BASE = 0.95;
     var bgmPlaying = false;
     var schedId = null;
     var nextT = 0, stepIdx = 0;
@@ -2262,11 +4898,14 @@
       master = ctx.createGain(); master.gain.value = 0.8;
       master.connect(ctx.destination);
 
-      bgmBus = ctx.createGain(); bgmBus.gain.value = 0.42;
+      bgmBus = ctx.createGain(); bgmBus.gain.value = BGM_BASE * bgmVol;
       bgmBus.connect(master);
 
-      sfxBus = ctx.createGain(); sfxBus.gain.value = 0.7;
+      sfxBus = ctx.createGain(); sfxBus.gain.value = SFX_BASE * sfxVol;
       sfxBus.connect(master);
+
+      voiceBus = ctx.createGain(); voiceBus.gain.value = voiceEnabled ? (VOICE_BASE * voiceVol) : 0;
+      voiceBus.connect(master);
 
       bassBus = ctx.createGain(); bassBus.gain.value = TIER_MIX[tier][0]; bassBus.connect(bgmBus);
       padBus = ctx.createGain(); padBus.gain.value = TIER_MIX[tier][1]; padBus.connect(bgmBus);
@@ -2768,6 +5407,36 @@
       if (ctx.state === 'suspended') ctx.resume();
     }
 
+    function applyBusGain(bus, val) {
+      if (!bus || !ctx) return;
+      var t = ctx.currentTime;
+      bus.gain.cancelScheduledValues(t);
+      bus.gain.setValueAtTime(Math.max(0, val), t);
+    }
+
+    function setBgmVolume(v) {
+      bgmVol = Math.max(0, Math.min(1, Number(v)));
+      if (isNaN(bgmVol)) bgmVol = 0.8;
+      applyBusGain(bgmBus, BGM_BASE * bgmVol);
+    }
+
+    function setSfxVolume(v) {
+      sfxVol = Math.max(0, Math.min(1, Number(v)));
+      if (isNaN(sfxVol)) sfxVol = 0.85;
+      applyBusGain(sfxBus, SFX_BASE * sfxVol);
+    }
+
+    function setVoiceVolume(v) {
+      voiceVol = Math.max(0, Math.min(1, Number(v)));
+      if (isNaN(voiceVol)) voiceVol = 0.9;
+      applyBusGain(voiceBus, voiceEnabled ? (VOICE_BASE * voiceVol) : 0);
+    }
+
+    function setVoice(v) {
+      voiceEnabled = !!v;
+      applyBusGain(voiceBus, voiceEnabled ? (VOICE_BASE * voiceVol) : 0);
+    }
+
     return {
       play: play,
       startBgm: startBgm,
@@ -2775,10 +5444,19 @@
       unlock: unlock,
       setTier: setTier,
       getTier: function () { return tier; },
-      setBgm: function (v) { bgmEnabled = v; if (v) startBgm(); else stopBgm(); },
-      setSfx: function (v) { sfxEnabled = v; },
+      setBgm: function (v) { bgmEnabled = !!v; if (bgmEnabled) startBgm(); else stopBgm(); },
+      setSfx: function (v) { sfxEnabled = !!v; },
+      setVoice: setVoice,
+      setBgmVolume: setBgmVolume,
+      setSfxVolume: setSfxVolume,
+      setVoiceVolume: setVoiceVolume,
+      getBgmVolume: function () { return bgmVol; },
+      getSfxVolume: function () { return sfxVol; },
+      getVoiceVolume: function () { return voiceVol; },
+      getVoiceBus: function () { ensure(); return voiceBus; },
       bgmOn: function () { return bgmEnabled; },
-      sfxOn: function () { return sfxEnabled; }
+      sfxOn: function () { return sfxEnabled; },
+      voiceOn: function () { return voiceEnabled; }
     };
   })();
 
@@ -3229,8 +5907,9 @@
 
   var G = null;
 
-  function createGame(numPlayers, aiIndex) {
+  function createGame(numPlayers, aiIndex, difficulty) {
     if (typeof aiIndex !== 'number') aiIndex = -1;
+    var diff = difficulty || 'normal';
     var humanCount = numPlayers - (aiIndex >= 0 ? 1 : 0);
     var players = [];
     for (var i = 0; i < numPlayers; i++) {
@@ -3290,6 +5969,7 @@
     shuffle(tavern);
 
     return {
+      difficulty: diff,
       numPlayers: numPlayers,
       players: players,
       turn: 0,                // 固定由玩家 1（你）先手
@@ -3344,14 +6024,16 @@
     };
   }
 
-  function startGame(numPlayers, aiIndex) {
+  function startGame(numPlayers, aiIndex, difficulty) {
     if (G && G.aiTimer) { clearTimeout(G.aiTimer); }
     if (HAS_DOM && document.body) {
       document.body.classList.remove('void-mode');
       var vf = document.getElementById('voidFlash');
       if (vf) vf.classList.remove('on');
+      var eb = document.getElementById('endBtn');
+      if (eb) eb.style.display = 'none';
     }
-    G = createGame(numPlayers, aiIndex);
+    G = createGame(numPlayers, aiIndex, difficulty);
     G.aiTimer = null;
     G.aiThinking = false;
     G.players.forEach(function (p) {
@@ -3360,12 +6042,19 @@
         p.hand.push(G.tavern.pop());
       }
     });
-    if (HAS_DOM) { $('#logList').innerHTML = ''; }
+    if (HAS_DOM) {
+      var ll = $('#logList');
+      if (ll) ll.innerHTML = '';
+      if (typeof TitleUI !== 'undefined' && TitleUI && typeof TitleUI.enterBattle === 'function') {
+        TitleUI.enterBattle();
+      }
+    }
     addLog('<b class="hl">' + G.players[G.turn].name + '</b> 先手。城堡里还有 12 位君主。', 'turn');
     spawnMonarch();
     G.phase = 'play';
     Sound.startBgm();
     render();
+    if (HAS_DOM && typeof SaveManager !== 'undefined') SaveManager.autoSave();
     maybeScheduleAI(900);
   }
 
@@ -3413,6 +6102,7 @@
     if (idx >= 9) addLog('第 9 位起，君主的生命都在往上堆。', 'dim');
     addLog(MONARCH_FLAVOR[card.suit] || '', 'dim');
     if (isFinal) addLog('最后一位国王。乐声都变了调。', 'big');
+    if (typeof Gallery !== 'undefined') Gallery.recordEnemySeen(card.suit + card.rank);
     Sound.play('boss');
   }
 
@@ -3452,6 +6142,7 @@
     addLog('100 生命 / 25 反击。<b>免疫所有花色效果，受到的伤害减半</b>；每 2 回合（所有人各行动 2 次）吞掉护盾、反击 +5。', 'warn');
     addLog('两张小丑牌能各撕掉它一层壳 —— 壳都撕掉，它会直接暴怒。', 'dim');
     voidArrive();
+    if (typeof Gallery !== 'undefined') Gallery.recordEnemySeen('V0');
     Sound.play('void');
   }
 
@@ -3481,6 +6172,7 @@
     m.hp = m.maxHp;
     m.name = '暴怒 · 邪异之源';
     m.voidTick = 0;
+    if (typeof Gallery !== 'undefined') Gallery.recordEnemySeen('V1');
     if (from === 'joker') {
       addLog('两层壳都被撕掉了 —— <b class="hl">暴怒 · 邪异之源</b> 从灰里站了起来，血回满了。', 'big');
     } else {
@@ -4370,6 +7062,10 @@
     if (isVoid) {
       addLog('<b class="hl">邪异之源</b> 被斩落 —— 它散成一场灰，王座厅终于安静了。', 'big');
       Sound.play('kill');
+      if (typeof Gallery !== 'undefined') {
+        Gallery.recordEnemyDefeat('V0', false);
+        if (m.bossPhase === 2) Gallery.recordEnemyDefeat('V1', false);
+      }
       if (HAS_DOM && document.body) document.body.classList.remove('void-mode');
       G.defeated = TOTAL_MONARCHS;
       G.voidDefeated = true;
@@ -4411,6 +7107,7 @@
     var tamed = !!(exact || mercy);
     if (tamed) G.tameCount++;
     else G.killCount++;
+    if (typeof Gallery !== 'undefined') Gallery.recordEnemyDefeat(card.suit + card.rank, tamed);
     if (tamed && greedy) {
       killer.tamedCount = (killer.tamedCount || 0) + 1;
       // 每感化一位，已有的战利品也一起涨（拿到技能时补算过一次，之后逐只叠加）
@@ -4808,6 +7505,7 @@
     G.rounds++;
     addLog('—— 轮到 <b>' + G.players[G.turn].name + '</b> ——', 'turn');
     render();
+    if (HAS_DOM && typeof SaveManager !== 'undefined') SaveManager.autoSave();
     maybeScheduleAI(950);
   }
 
@@ -4859,6 +7557,7 @@
     G.ending = type;
     G.overWin = (type === 'true' || type === 'happy');
     G.need = 0;
+    if (typeof Gallery !== 'undefined') Gallery.unlockEnding(type);
     addLog('<b class="hl">' + info.tag + ' · ' + info.title + '</b>', 'big');
     Sound.stopBgm();
     Sound.play(G.overWin ? 'win' : 'lose');
@@ -5976,25 +8675,45 @@
   }
 
   function onKey(e) {
+    if (typeof TitleUI !== 'undefined' && TitleUI && TitleUI.handleGlobalKey(e)) return;
     if (!G) return;
-    if (e.key === 'Escape') {
-      if (G.phase === 'play' || G.phase === 'damage') { G.selected = {}; render(); }
+    var ov = document.getElementById('overlay');
+    if (ov && ov.style.display !== 'none') return;
+
+    var tag = document.activeElement && document.activeElement.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+    if (Settings.matches(e, 'cancel')) {
+      if (G.phase === 'play' || G.phase === 'damage' || G.phase === 'theworld') {
+        e.preventDefault();
+        G.selected = {};
+        render();
+      }
       return;
     }
-    if (e.key === 'Enter' || e.key === ' ') {
-      if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
+
+    var isBtnFocused = (tag === 'BUTTON');
+    if (Settings.matches(e, 'play') && (G.phase === 'play' || G.phase === 'theworld')) {
+      if (isBtnFocused && (e.key === 'Enter' || e.key === ' ')) return;
       e.preventDefault();
-      if (G.phase === 'play') doPlay();
-      else if (G.phase === 'damage') doTakeHit();
+      doPlay();
       return;
     }
-    if (e.key.toLowerCase() === 'p') {
-      if (G.phase === 'play') doPass();
+    if (Settings.matches(e, 'hit') && G.phase === 'damage') {
+      if (isBtnFocused && (e.key === 'Enter' || e.key === ' ')) return;
+      e.preventDefault();
+      doTakeHit();
       return;
     }
-    if (/^[1-9]$/.test(e.key)) {
+    if (Settings.matches(e, 'pass') && G.phase === 'play') {
+      e.preventDefault();
+      doPass();
+      return;
+    }
+    var skIdx = Settings.matchSkillIndex(e);
+    if (skIdx >= 0) {
       var owned = ACTIVE_SKILLS.filter(function (s) { return hasUpgrade(s.id); });
-      var sk = owned[Number(e.key) - 1];
+      var sk = owned[skIdx];
       if (sk) { e.preventDefault(); useSkill(sk.id); }
     }
   }
@@ -6098,7 +8817,8 @@
     txt.classList.add('in');
 
     if (page) page.textContent = (comicIndex + 1) + ' / ' + INTRO_PANELS.length;
-    if (next) next.textContent = comicIndex >= INTRO_PANELS.length - 1 ? '开始游戏' : '继续';
+    if (next) next.textContent = comicIndex >= INTRO_PANELS.length - 1 ? '踏入王城' : '继续';
+    if (typeof Gallery !== 'undefined') Gallery.unlockCG('story-' + (comicIndex + 1));
     if (dots) {
       var html = '';
       for (var i = 0; i < INTRO_PANELS.length; i++) {
@@ -6126,105 +8846,36 @@
   }
 
   function closeComic() {
+    Sound.setTier(0);
     Sound.startBgm();
     var box = document.getElementById('comic');
     if (box) box.style.display = 'none';
     markIntroSeen();
+    if (typeof Gallery !== 'undefined') Gallery.unlockStoryAll();
+    if (typeof TitleUI !== 'undefined' && TitleUI) {
+      if (TitleUI.consumeComicReturn()) return;
+      TitleUI.showHome();
+      return;
+    }
     var ov = document.getElementById('overlay');
     if (!ov || ov.style.display === 'none') showStartOverlay();
   }
 
   function showStartOverlay() {
     if (!HAS_DOM) return;
-    openPanel(
-      '<div class="ov-title">弑 君 者</div>' +
-      '<div class="ov-sub">REGICIDE</div>' +
-      '<p class="ov-text">十二位君主盘踞城堡，你们只有一副扑克，和彼此的默契。<br>打穿骑士、皇后、国王三关，把他们从黑暗里唤醒。</p>' +
-      '<div class="ov-btns">' +
-        '<button class="btn primary ai-invite" id="btnWithAI">🐟 和鱼宝一起打</button>' +
-      '</div>' +
-      '<div class="ov-label" style="margin-top:26px;">或 者 自 己 开 一 桌</div>' +
-      '<div class="ov-btns">' +
-        '<button class="btn" data-n="1">单人</button>' +
-        '<button class="btn" data-n="2">2 人</button>' +
-        '<button class="btn" data-n="3">3 人</button>' +
-        '<button class="btn" data-n="4">4 人</button>' +
-      '</div>' +
-      '<div class="ov-foot"><span class="ov-link" id="btnReplayIntro">回顾剧情</span> · 鱼宝会自动出牌 · 热座模式同一台设备轮流操作 · Enter 出牌 / P 让过 / Esc 取消</div>'
-    );
-
-    var replayIntro = document.querySelector('#btnReplayIntro');
-    if (replayIntro) replayIntro.addEventListener('click', showComic);
-
-    var withAI = document.querySelector('#btnWithAI');
-    if (withAI) withAI.addEventListener('click', function () {
-      closePanel();
-      startGame(2, 1);
-    });
-
-    var btns = document.querySelectorAll('#panel [data-n]');
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].addEventListener('click', function () {
-        var n = Number(this.dataset.n);
-        closePanel();
-        startGame(n);
-      });
+    closePanel();
+    if (typeof TitleUI !== 'undefined' && TitleUI && typeof TitleUI.showHome === 'function') {
+      TitleUI.showHome();
+      return;
     }
   }
 
   function showRules() {
     if (!HAS_DOM) return;
-    var wasRunning = G && G.phase !== 'over' && G.phase !== 'start';
-    openPanel(
-      '<div class="ov-title" style="font-size:26px;">玩 法</div>' +
-      '<div class="ov-sub">REGICIDE · RULES</div>' +
-      '<div class="rule-body">' +
-        '<h3>目标</h3>' +
-        '<p>合作游戏。城堡里有 12 位君主：4 张骑士（20 血 / 10 攻）→ 4 张皇后（30 血 / 15 攻）→ 4 张国王（40 血 / 20 攻）。全部击败就赢；任何一人挡不住反击，全队立刻输。</p>' +
-        '<p>第 12 位君主倒下后，王座底下还会爬出终极 BOSS「邪异之源」（100 血 / 25 反击）。它一起算在胜利条件里 —— 打掉它，王座才真的归你们。</p>' +
-        '<h3>结局</h3>' +
-        '<p>每击败一位君主都会记为一次 <b>击杀</b> 或 <b>感化</b>（恰好击杀、口才归顺、王者风范都算感化）。12 位打完后按击杀数进不同结局：击杀 ≥9 → 弑君者；3–8 → 混乱时代；击杀 ≤2 时才会遇到隐藏 BOSS，击败它后，全感化 → 君民同心，否则 → 重归和平。没遇到隐藏 BOSS 的局不会发 SSR。</p>' +
-        '<h3>你的牌</h3>' +
-        '<p>40 张勇士牌（2–10）、4 张宠物牌（A，算 1 点）、0–2 张小丑牌。开局每人摸到手牌上限：1人 8 张 / 2人 7 张 / 3人 6 张 / 4人 5 张。</p>' +
-        '<h3>一个回合的四步</h3>' +
-        '<p><em>1. 出牌或让过</em> —— 出牌就结算；让过就直接跳到第 4 步挨打。</p>' +
-        '<p><em>2. 激活花色技能</em> —— 打出的牌有几张不同花色，就结算几个技能，<b>都按这次出牌的总点数算</b>。</p>' +
-        '<p><em>3. 造成伤害</em> —— 总点数就是伤害，打在同一位君主身上会累积。</p>' +
-        '<p><em>4. 承受反击</em> —— 君主没死就反击你，你必须弃掉<b>总点数 ≥ 攻击力</b> 的手牌抵挡，否则全队失败。</p>' +
-        '<h3>四种花色</h3>' +
-        '<div class="suit-row"><span class="k" style="color:#c9554a;">♥ 红桃</span><span class="r">治疗：从弃牌堆随机捞回「总点数」张牌，放到酒馆牌堆底。</span></div>' +
-        '<div class="suit-row"><span class="k" style="color:#c9554a;">♦ 方块</span><span class="r">摸牌：所有人从牌堆顶摸牌，一共「总点数」张，从你开始轮流摸，满手牌就跳过。</span></div>' +
-        '<div class="suit-row"><span class="k">♣ 梅花</span><span class="r">强攻：这次伤害翻倍。</span></div>' +
-        '<div class="suit-row"><span class="k">♠ 黑桃</span><span class="r">防御：为当前君主积攒「总点数」点减伤，<b>跨回合累积</b>，君主倒下才清零。</span></div>' +
-        '<h3>连招与宠物</h3>' +
-        '<p>点数相同的牌可以一起打出（2 张 3、3 张 2、4 张 2……），但<b>连招总和不能超过 10</b>。点数不要求花色相同，各花色技能都会触发。</p>' +
-        '<p>宠物牌（A）算 1 点，可以单出，也可以和任意一张牌配对打出，总值相加（A + 10 = 11，<b>不受 10 点限制</b>），两张牌的花色技能按总值分别结算。</p>' +
-        '<h3>君主的免疫</h3>' +
-        '<p>每位君主都免疫自己花色的技能 —— 打出同花色的牌照样造成伤害，但那个花色的技能不触发，连梅花翻倍也会被免疫掉。</p>' +
-        '<p>小丑牌可以单独打出，撕掉当前君主的花色免疫，本回合还能继续正常出牌。</p>' +
-        '<h3>击杀奖励</h3>' +
-        '<p>如果伤害<b>刚刚好</b>等于君主剩余血量，这张君主牌会被塞进酒馆牌堆顶，之后可以摸到并打出（保留它的反击值：骑士 10 / 皇后 15 / 国王 20）。伤害溢出的则直接进弃牌堆。</p>' +
-        '<h3>升级与主动技能</h3>' +
-        '<p>第 3 / 7 / 11 / 12 位君主倒下后，会弹出三选一强化 —— <b>每位玩家各挑一份</b>（从打出最后一击的人开始依次选，鱼宝自己抽）。带「主动」标记的技能会出现在下方的技能栏里：轮到你出牌时点一下就能用，标着「一次性」的整局只能放一次。</p>' +
-        '<p>强化是「谁拿到归谁」的 —— 每个人只吃自己的被动、只按自己的主动；但牌打出来的抽牌、加盾、治疗这些花色效果，还是全队一起享受。</p>' +
-        '<p>技能栏可以按数字键 1–9 直接放（超出 9 个的部分点按钮）。星爆气流斩 / 呼魂 算一次出牌；蓄意轰拳在出牌阶段或被反击时都能用，砸完这一回合就结束；行医 / 醉酒 / 舍得 / 千术师 / 观星者 不占行动；The World、大灭、豪赌之王 会改变这一回合的出牌节奏。</p>' +
-        '<p>邪异之源会把所有花色效果压掉一半 —— 只有梅花例外，×2 只压到 ×1.5，不然翻倍就等于白打了。</p>' +
-        '<h3>一句话攻略</h3>' +
-        '<p>① 能一回合打死就别挨打；② 打不死就先甩黑桃攒护盾，护盾够了之后每次攻击都免费；③ 手牌快见底时打方块补牌；④ 红桃把用掉的牌捞回牌堆，让方块有牌可摸。</p>' +
-        '<h3>关于鱼宝</h3>' +
-        '<p>鱼宝是自动行动的队友：轮到她时自己选牌、自己承伤、自己弃牌。她会算伤害和护盾，但不会读心——这局怎么规划，还是你说了算。</p>' +
-        '<h3>提示</h3>' +
-        '<p>红桃和方块只在「不同花色」时各算一次；一个回合里打出的牌会一直留在桌上，直到这位君主倒下。</p>' +
-      '</div>' +
-      '<div style="display:flex;justify-content:center;margin-top:24px;gap:10px;">' +
-        '<button class="btn primary" id="ruleClose">知道了</button>' +
-      '</div>'
-    );
-    var btn = document.querySelector('#ruleClose');
-    if (btn) btn.addEventListener('click', function () {
-      closePanel();
-      if (!wasRunning) showStartOverlay();
-    });
+    if (typeof TitleUI !== 'undefined' && TitleUI && typeof TitleUI.openHelp === 'function') {
+      TitleUI.openHelp(0);
+      return;
+    }
   }
 
   function showEndOverlayOnce(isWin) {
@@ -6303,10 +8954,1208 @@
     if (r) r.addEventListener('click', function () { if (G) G.phase = 'over'; showRules(); });
   }
 
+  // >>> js/title.js
+  var TitleUI = (function () {
+    var currentModal = null;     // 'difficulty' | 'mode' | 'saves' | 'help' | 'settings' | 'gallery' | 'achievements' | null
+    var savesMode = 'title';     // 'title' | 'battle'
+    var chosenDifficulty = 'normal';
+    var helpTab = 0;
+    var galleryTab = 'cg';       // 'cg' | 'enemy'
+    var capturingTarget = null;  // 正在录键的目标键位名
+    var confirmKey = null;       // 二次确认标记（如 'del:slot1' / 'ov:slot2'）
+    var menuFocusIdx = 0;
+    var comicReturnToGallery = false;
+
+    // 绝望难度动态乱码定时器
+    var glitchTimer = null;
+    // 背景余烬粒子动画句柄
+    var particleRaf = null;
+    var particles = [];
+
+    var GLITCH_POOL = ['▓', '▒', '░', '╬', '╪', '┼', '☩', '✠', '⊗', '⊘', '◊', '‡', '§', '※', '▲', '▽'];
+    var GLITCH_COMB = ['\u0337', '\u0338', '\u0335', '\u0336', '\u030d', '\u0352', '\u0311'];
+
+    function randPick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function buildDespairHTML(staticMode) {
+      if (staticMode) {
+        return '<span class="dg-noise">▓▒</span>' +
+          '<span class="dg-core">绝</span>' +
+          '<span class="dg-noise">╬░</span>' +
+          '<span class="dg-core">望</span>' +
+          '<span class="dg-noise">▒▓</span>';
+      }
+      var n1 = randPick(GLITCH_POOL) + randPick(GLITCH_COMB) + randPick(GLITCH_POOL);
+      var n2 = randPick(GLITCH_POOL) + randPick(GLITCH_COMB) + randPick(GLITCH_POOL);
+      var n3 = randPick(GLITCH_POOL) + randPick(GLITCH_COMB);
+      var c1 = '绝' + (Math.random() < 0.65 ? randPick(GLITCH_COMB) : '');
+      var c2 = '望' + (Math.random() < 0.65 ? randPick(GLITCH_COMB) : '');
+      return '<span class="dg-noise">' + n1 + '</span>' +
+        '<span class="dg-core">' + c1 + '</span>' +
+        '<span class="dg-noise">' + n2 + '</span>' +
+        '<span class="dg-core">' + c2 + '</span>' +
+        '<span class="dg-noise">' + n3 + '</span>';
+    }
+
+    function stopGlitch() {
+      if (glitchTimer) { clearInterval(glitchTimer); glitchTimer = null; }
+    }
+
+    function startGlitch() {
+      stopGlitch();
+      var el = document.getElementById('despairGlitchText');
+      if (!el) return;
+      var reduced = false;
+      try { reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+      el.innerHTML = buildDespairHTML(reduced);
+      if (reduced) return;
+      glitchTimer = setInterval(function () {
+        var target = document.getElementById('despairGlitchText');
+        if (!target) { stopGlitch(); return; }
+        target.innerHTML = buildDespairHTML(false);
+      }, 150);
+    }
+
+    /* ============================ 背景余烬与紫雾粒子 ============================ */
+
+    function initParticles() {
+      if (!HAS_DOM) return;
+      var canvas = document.getElementById('tsParticles');
+      if (!canvas || !canvas.getContext) return;
+      var reduced = false;
+      try { reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+      if (reduced) return;
+
+      var ctx = canvas.getContext('2d');
+      var w = 0, h = 0;
+
+      function resize() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth || 1280;
+        h = window.innerHeight || 720;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawn(randomY) {
+        var kind = Math.random();
+        var color = kind < 0.56 ? [216, 179, 106] : (kind < 0.86 ? [168, 104, 240] : [220, 68, 96]);
+        return {
+          x: Math.random() * (w || 1280),
+          y: randomY ? Math.random() * (h || 720) : (h || 720) + 12 + Math.random() * 40,
+          r: 0.9 + Math.random() * 2.1,
+          vy: -(0.18 + Math.random() * 0.48),
+          vx: (Math.random() - 0.5) * 0.28,
+          drift: Math.random() * Math.PI * 2,
+          alpha: 0.14 + Math.random() * 0.42,
+          color: color
+        };
+      }
+
+      resize();
+      if (!particles.length) {
+        for (var i = 0; i < 44; i++) particles.push(spawn(true));
+      }
+      window.addEventListener('resize', resize);
+
+      function frame() {
+        if (!document.body.classList.contains('in-title')) {
+          particleRaf = null;
+          return;
+        }
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          p.drift += 0.014;
+          p.x += p.vx + Math.sin(p.drift) * 0.18;
+          p.y += p.vy;
+          if (p.y < -20 || p.x < -30 || p.x > w + 30) {
+            particles[i] = spawn(false);
+            continue;
+          }
+          var fade = Math.min(1, p.y / 140) * Math.min(1, (h - p.y + 40) / 140);
+          var a = Math.max(0, p.alpha * fade);
+          var c = p.color;
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(3) + ')';
+          ctx.shadowColor = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a * 0.85).toFixed(3) + ')';
+          ctx.shadowBlur = p.r * 5;
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+        particleRaf = requestAnimationFrame(frame);
+      }
+
+      if (!particleRaf) particleRaf = requestAnimationFrame(frame);
+    }
+
+    /* ============================ 状态切换 ============================ */
+
+    function refreshTitleMeta() {
+      if (!HAS_DOM) return;
+      var loadMeta = document.getElementById('tsLoadMeta');
+      var loadBtn = document.getElementById('tsBtnLoad');
+      var latest = typeof SaveManager !== 'undefined' ? SaveManager.latestSave() : null;
+      if (loadMeta) {
+        if (latest && latest.entry && latest.entry.meta) {
+          var m = latest.entry.meta;
+          var shortSlot = latest.isAuto ? '自动' : latest.label.replace('存档', '');
+          loadMeta.textContent = shortSlot + ' · ' + m.defeated + '/12 · 第' + m.rounds + '回合';
+        } else {
+          loadMeta.textContent = '暂无存档';
+        }
+      }
+      if (loadBtn) loadBtn.classList.toggle('has-save', !!(latest && latest.entry));
+
+      var galMeta = document.getElementById('tsGalleryMeta');
+      if (galMeta && typeof Gallery !== 'undefined') {
+        var cp = Gallery.cgProgress();
+        var ep = Gallery.enemyProgress();
+        galMeta.textContent = 'CG ' + cp.unlocked + '/' + cp.total + ' · 图鉴 ' + ep.unlocked + '/' + ep.total;
+      }
+
+      var keyHint = document.getElementById('tsSettingKeyHint');
+      if (keyHint && typeof Settings !== 'undefined') {
+        keyHint.textContent = '按 ' + Settings.formatKeyCode(Settings.get().keys.settings) + ' 呼出设置';
+      }
+    }
+
+    function showHome() {
+      if (!HAS_DOM) return;
+      closeLightbox();
+      closeModal();
+      var fw = document.getElementById('farewellScreen');
+      if (fw) fw.style.display = 'none';
+      document.body.classList.add('in-title');
+      document.body.classList.remove('void-mode');
+      refreshTitleMeta();
+      initParticles();
+      // 预加载同行模式中的双主角立绘，避免弹窗首次打开瞬间闪烁
+      var preloadY = new Image(); preloadY.src = 'assets/hero-yubao.jpg';
+      var preloadX = new Image(); preloadX.src = 'assets/hero-xingmiao.jpg';
+    }
+
+    function enterBattle() {
+      if (!HAS_DOM) return;
+      closeLightbox();
+      closeModal();
+      var fw = document.getElementById('farewellScreen');
+      if (fw) fw.style.display = 'none';
+      document.body.classList.remove('in-title');
+    }
+
+    function returnToTitle() {
+      if (!HAS_DOM) return;
+      if (G && G.phase !== 'over') {
+        if (typeof SaveManager !== 'undefined') SaveManager.autoSave();
+        if (G.aiTimer) { clearTimeout(G.aiTimer); G.aiTimer = null; }
+        G.aiThinking = false;
+      }
+      closePanel();
+      var eb = document.getElementById('endBtn');
+      if (eb) eb.style.display = 'none';
+      if (typeof Sound !== 'undefined' && Sound) {
+        Sound.setTier(0);
+      }
+      showHome();
+    }
+
+    /* ============================ 通用二级弹层控制 ============================ */
+
+    function openModal(kind, html, extraClass) {
+      if (!HAS_DOM) return;
+      stopGlitch();
+      capturingTarget = null;
+      confirmKey = null;
+      currentModal = kind;
+      var modal = document.getElementById('titleModal');
+      var shell = document.getElementById('tsModalShell');
+      if (!modal || !shell) return;
+      shell.className = 'ts-modal-shell' + (extraClass ? (' ' + extraClass) : '');
+      shell.innerHTML = html;
+      modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      if (!HAS_DOM) return;
+      stopGlitch();
+      capturingTarget = null;
+      confirmKey = null;
+      currentModal = null;
+      var modal = document.getElementById('titleModal');
+      if (modal) modal.style.display = 'none';
+      if (document.body.classList.contains('in-title')) refreshTitleMeta();
+    }
+
+    function modalHeader(title, en, backLabel) {
+      return '<div class="tm-head">' +
+        '<div class="tm-head-left">' +
+          (backLabel ? '<button type="button" class="tm-back" id="tmBackBtn">← ' + backLabel + '</button>' : '') +
+          '<div>' +
+            '<h2 class="tm-title">' + title + '</h2>' +
+            '<div class="tm-en">' + en + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" class="tm-close" id="tmCloseBtn" aria-label="关闭">✕</button>' +
+      '</div>';
+    }
+
+    function bindModalClose(onBack) {
+      var cl = document.getElementById('tmCloseBtn');
+      if (cl) cl.addEventListener('click', closeModal);
+      var bk = document.getElementById('tmBackBtn');
+      if (bk && onBack) bk.addEventListener('click', onBack);
+    }
+
+    /* ============================ 1. 开始游戏：难度 → 模式 ============================ */
+
+    function openDifficultySelect() {
+      var cards = DIFFICULTY_LIST.map(function (d) {
+        var isDespair = !!d.glitch;
+        var titleHTML = isDespair
+          ? '<span id="despairGlitchText" class="diff-glitch" aria-label="绝望">' + buildDespairHTML(false) + '</span>'
+          : d.name;
+        return '<button type="button" class="diff-card diff-' + d.id + (chosenDifficulty === d.id ? ' is-selected' : '') + '" data-diff="' + d.id + '">' +
+          '<div class="diff-en">' + d.en + '</div>' +
+          '<div class="diff-name">' + titleHTML + '</div>' +
+          '<div class="diff-sub">' + d.subtitle + '</div>' +
+          '<p class="diff-desc">' + d.desc + '</p>' +
+          '<div class="diff-note">' + d.note + '</div>' +
+        '</button>';
+      }).join('');
+
+      openModal('difficulty',
+        modalHeader('选择难度', 'SELECT DIFFICULTY') +
+        '<div class="tm-body">' +
+          '<p class="tm-lead">选定此行踏入王城的试炼等级——目前各档均先导向现行平衡规则，后续将实装独立数值与机制。</p>' +
+          '<div class="diff-grid">' + cards + '</div>' +
+        '</div>',
+        'is-wide'
+      );
+
+      bindModalClose();
+      startGlitch();
+
+      var btns = document.querySelectorAll('#tsModalShell [data-diff]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener('click', function () {
+          chosenDifficulty = this.getAttribute('data-diff') || 'normal';
+          Sound.play('select');
+          openModeSelect();
+        });
+      }
+    }
+
+    function openModeSelect() {
+      var diff = findDifficulty(chosenDifficulty);
+      var diffBadge = diff.glitch
+        ? '<span class="mode-diff-tag is-despair">绝望</span>'
+        : '<span class="mode-diff-tag">' + diff.name + '</span>';
+
+      openModal('mode',
+        modalHeader('选择同行模式', 'SELECT COMPANION & PARTY', '重选难度') +
+        '<div class="tm-body">' +
+          '<div class="mode-status">已选难度：' + diffBadge + '<span class="mode-diff-sub">' + diff.subtitle + '</span></div>' +
+          '<div class="mode-section-title">与 AI 弑君者并肩</div>' +
+          '<div class="partner-grid">' +
+            '<button type="button" class="partner-card is-ready" id="tmPlayYubao">' +
+              '<div class="pc-portrait"><img src="assets/hero-yubao.jpg" alt="鱼宝" draggable="false" /></div>' +
+              '<div class="pc-info">' +
+                '<div class="pc-role">偏好击杀 · 合作 AI</div>' +
+                '<div class="pc-name">🐟 与鱼宝一起打</div>' +
+                '<p class="pc-desc">冷峻果断的深海剑士，热衷正面击溃与精准护盾规划，与你组成双人小队直面王座。</p>' +
+                '<span class="pc-cta">携手启程 →</span>' +
+              '</div>' +
+            '</button>' +
+            '<button type="button" class="partner-card is-soon" id="tmPlayXingmiao">' +
+              '<div class="pc-portrait"><img src="assets/hero-xingmiao.jpg" alt="星喵" draggable="false" /></div>' +
+              '<div class="pc-info">' +
+                '<div class="pc-role is-star">偏好感化 · 即将实装</div>' +
+                '<div class="pc-name">🐱 与星喵一起打</div>' +
+                '<p class="pc-desc">温柔坚定的星穹觉醒者，倾向精准算血唤醒每一位堕落君主（专属 AI 策略调校中）。</p>' +
+                '<span class="pc-cta is-disabled">敬请期待</span>' +
+              '</div>' +
+            '</button>' +
+          '</div>' +
+          '<div class="mode-section-title" style="margin-top:22px;">或自组一桌（热座 / 单人）</div>' +
+          '<div class="hotseat-grid">' +
+            '<button type="button" class="hotseat-btn" data-players="1"><b>单人孤行</b><span>8 张手牌 · 2 张小丑</span></button>' +
+            '<button type="button" class="hotseat-btn" data-players="2"><b>2 人热座</b><span>7 张手牌 · 2 张小丑</span></button>' +
+            '<button type="button" class="hotseat-btn" data-players="3"><b>3 人热座</b><span>6 张手牌 · 1 张小丑</span></button>' +
+            '<button type="button" class="hotseat-btn" data-players="4"><b>4 人热座</b><span>5 张手牌 · 无小丑</span></button>' +
+          '</div>' +
+        '</div>',
+        'is-wide'
+      );
+
+      bindModalClose(openDifficultySelect);
+
+      var yb = document.getElementById('tmPlayYubao');
+      if (yb) yb.addEventListener('click', function () {
+        Sound.unlock();
+        enterBattle();
+        startGame(2, 1, chosenDifficulty);
+      });
+
+      var xm = document.getElementById('tmPlayXingmiao');
+      if (xm) xm.addEventListener('click', function () {
+        toast('星喵（偏好感化）AI 正在开发中，敬请期待！');
+      });
+
+      var hs = document.querySelectorAll('#tsModalShell [data-players]');
+      for (var i = 0; i < hs.length; i++) {
+        hs[i].addEventListener('click', function () {
+          var n = Number(this.getAttribute('data-players')) || 1;
+          Sound.unlock();
+          enterBattle();
+          startGame(n, -1, chosenDifficulty);
+        });
+      }
+    }
+
+    /* ============================ 2. 多槽存档（1 自动 + 5 手动） ============================ */
+
+    function openSaves(mode) {
+      savesMode = mode || 'title';
+      var isBattle = savesMode === 'battle';
+      var canSaveHere = isBattle && G && G.phase !== 'over';
+      var slots = SaveManager.listSlots();
+
+      var rows = slots.map(function (slot) {
+        var e = slot.entry;
+        var meta = e && e.meta ? e.meta : null;
+        var diff = meta ? findDifficulty(meta.difficulty) : null;
+        var modeTxt = meta
+          ? (meta.hasAI ? (meta.numPlayers + ' 人（含鱼宝）') : (meta.numPlayers === 1 ? '单人' : (meta.numPlayers + ' 人热座')))
+          : '';
+
+        var bodyHTML = meta
+          ? '<div class="sv-info">' +
+              '<div class="sv-row1">' +
+                '<span class="sv-monarch">' + meta.monarchLabel + '</span>' +
+                '<span class="sv-diff' + (diff.glitch ? ' is-despair' : '') + '">' + diff.name + '</span>' +
+                '<span class="sv-prog">已击败 ' + meta.defeated + ' / 12</span>' +
+              '</div>' +
+              '<div class="sv-row2">' +
+                '<span>第 ' + meta.rounds + ' 回合</span>' +
+                '<span>·</span>' +
+                '<span>' + modeTxt + '</span>' +
+                '<span>·</span>' +
+                '<span>击杀 ' + meta.killCount + ' / 感化 ' + meta.tameCount + '</span>' +
+                '<span>·</span>' +
+                '<span class="sv-time">' + meta.timeText + '</span>' +
+              '</div>' +
+            '</div>'
+          : '<div class="sv-info is-empty"><span>空存档槽 —— 尚无记录</span></div>';
+
+        var actions = '';
+        if (canSaveHere && !slot.isAuto) {
+          var ovKey = 'ov:' + slot.id;
+          var ovLabel = meta ? (confirmKey === ovKey ? '确认覆盖？' : '覆盖保存') : '保存到此槽';
+          actions += '<button type="button" class="btn small' + (confirmKey === ovKey ? ' danger' : ' primary') + '" data-sv-save="' + slot.id + '">' + ovLabel + '</button>';
+        }
+        if (meta) {
+          actions += '<button type="button" class="btn small' + (!canSaveHere ? ' primary' : '') + '" data-sv-load="' + slot.id + '">读取</button>';
+          var delKey = 'del:' + slot.id;
+          actions += '<button type="button" class="btn small' + (confirmKey === delKey ? ' danger' : '') + '" data-sv-del="' + slot.id + '">' +
+            (confirmKey === delKey ? '确认删除？' : '删除') + '</button>';
+        }
+
+        return '<div class="sv-slot' + (slot.isAuto ? ' is-auto' : '') + (meta ? ' has-data' : ' is-blank') + '">' +
+          '<div class="sv-badge">' +
+            '<span class="sv-tag">' + (slot.isAuto ? 'AUTO' : slot.id.replace('slot', '0')) + '</span>' +
+            '<span class="sv-name">' + slot.label + '</span>' +
+          '</div>' +
+          bodyHTML +
+          '<div class="sv-actions">' + actions + '</div>' +
+        '</div>';
+      }).join('');
+
+      openModal('saves',
+        modalHeader(isBattle ? '存档与读取' : '读取存档', isBattle ? 'SAVE & LOAD ARCHIVES' : 'LOAD ARCHIVES') +
+        '<div class="tm-body">' +
+          '<p class="tm-lead">' + (isBattle
+            ? '包含 1 个自动存档槽（每回合自动更新）与 5 个手动存档槽，支持保存、覆盖、读取与删除。'
+            : '选择任一已有记录重返战局；对局中可随时打开顶栏「存档」存入 5 个手动存档槽。') + '</p>' +
+          '<div class="sv-list">' + rows + '</div>' +
+        '</div>',
+        'is-wide'
+      );
+
+      bindModalClose();
+
+      var loadBtns = document.querySelectorAll('#tsModalShell [data-sv-load]');
+      for (var i = 0; i < loadBtns.length; i++) {
+        loadBtns[i].addEventListener('click', function () {
+          var id = this.getAttribute('data-sv-load');
+          Sound.unlock();
+          var res = SaveManager.loadSlot(id);
+          if (res.ok) toast('已读取存档');
+          else toast(res.msg || '读取失败');
+        });
+      }
+
+      var saveBtns = document.querySelectorAll('#tsModalShell [data-sv-save]');
+      for (var j = 0; j < saveBtns.length; j++) {
+        saveBtns[j].addEventListener('click', function () {
+          var id = this.getAttribute('data-sv-save');
+          var list = SaveManager.listSlots();
+          var exists = list.some(function (s) { return s.id === id && s.entry; });
+          var key = 'ov:' + id;
+          if (exists && confirmKey !== key) {
+            confirmKey = key;
+            openSavesKeepConfirm(savesMode, key);
+            return;
+          }
+          var res = SaveManager.saveSlot(id);
+          if (res.ok) {
+            toast('已保存至 ' + id.replace('slot', '存档槽 '));
+            openSaves(savesMode);
+          } else {
+            toast(res.msg || '保存失败');
+          }
+        });
+      }
+
+      var delBtns = document.querySelectorAll('#tsModalShell [data-sv-del]');
+      for (var k = 0; k < delBtns.length; k++) {
+        delBtns[k].addEventListener('click', function () {
+          var id = this.getAttribute('data-sv-del');
+          var key = 'del:' + id;
+          if (confirmKey !== key) {
+            openSavesKeepConfirm(savesMode, key);
+            return;
+          }
+          SaveManager.deleteSlot(id);
+          toast('已删除该存档');
+          openSaves(savesMode);
+        });
+      }
+    }
+
+    function openSavesKeepConfirm(mode, nextConfirm) {
+      openSaves(mode);
+      confirmKey = nextConfirm;
+      // 更新对应按钮文字与危险态而不闪烁重绘整页
+      var parts = nextConfirm.split(':');
+      var kind = parts[0], id = parts[1];
+      var sel = kind === 'del' ? ('[data-sv-del="' + id + '"]') : ('[data-sv-save="' + id + '"]');
+      var btn = document.querySelector('#tsModalShell ' + sel);
+      if (btn) {
+        btn.classList.remove('primary');
+        btn.classList.add('danger');
+        btn.textContent = kind === 'del' ? '确认删除？' : '确认覆盖？';
+      }
+    }
+
+    /* ============================ 3. 帮助：分章哥特规则典籍 ============================ */
+
+    function getHelpChapters() {
+      var k = Settings.get().keys;
+      var fmt = Settings.formatKeyCode;
+      return [
+        {
+          title: '目标与结局',
+          html:
+            '<h3>核心目标</h3>' +
+            '<p>《弑君者》是一款合作肉鸽扑克卡牌游戏。城堡中盘踞着 <b>12 位黑暗君主</b>：4 位骑士（20 血 / 10 攻）→ 4 位皇后（30 血 / 15 攻）→ 4 位国王（40 血 / 20 攻）。自第 9 位起君主生命逐位递增；最后一位国王更是拥有生命 ×1.2、反击 ×1.5 的压迫力。</p>' +
+            '<p>只要任意一位玩家在君主反击阶段无法弃出足够总值的手牌，全队立即失败。</p>' +
+            '<h3>感化与击杀</h3>' +
+            '<p>击败君主时，若伤害<b>恰好等于</b>剩余生命（或通过「口才」「仁慈」等特殊方式），即记为<b>感化</b>——君主恢复理智并化作强力战利品进入酒馆牌堆顶（骑士 10 / 皇后 15 / 国王 20）；伤害溢出则记为<b>击杀</b>。</p>' +
+            '<h3>五大结局与隐藏深渊</h3>' +
+            '<ul>' +
+              '<li><b>BAD END · 弑君者</b>：击败 12 位君主且击杀数 ≥ 9。</li>' +
+              '<li><b>NORMAL END · 混乱时代</b>：击败 12 位君主且击杀数在 3–8 之间。</li>' +
+              '<li><b>隐藏终极 BOSS · 邪异之源</b>：击杀数 ≤ 2 时，第 12 位君主倒下后深渊现身（100 血 / 25 攻，含暴怒二阶段），且全队解锁 SSR 强化！</li>' +
+              '<li><b>HAPPY END · 君民同心</b>：0 击杀全感化，并击败邪异之源。</li>' +
+              '<li><b>TRUE END · 重归和平</b>：击杀 1–2 位并击败邪异之源。</li>' +
+              '<li><b>BAD END · 未知的恐惧</b>：在邪异之源的战斗中倒下。</li>' +
+            '</ul>'
+        },
+        {
+          title: '回合与牌组',
+          html:
+            '<h3>你的牌组</h3>' +
+            '<p>牌库共含 40 张勇士牌（2–10）、4 张宠物牌（A，点数为 1）以及 0–2 张小丑牌。开局全员摸满手牌上限：单人 8 张 / 2 人 7 张 / 3 人 6 张 / 4 人 5 张。</p>' +
+            '<h3>一个回合的四步</h3>' +
+            '<ol>' +
+              '<li><b>出牌或让过</b>：打出合法手牌进入结算；或选择让过，跳过攻击直接承受反击。</li>' +
+              '<li><b>结算花色技能</b>：本手包含哪些花色就触发哪些效果，全部按<b>本次出牌的总点数</b>计算（被君主免疫的花色不触发）。</li>' +
+              '<li><b>造成伤害</b>：总点数即为伤害（梅花可翻倍），累计在当前君主身上。</li>' +
+              '<li><b>承受反击</b>：君主未倒下则会以「攻击力 − 当前护盾」反击你；你必须弃掉总点数 ≥ 该值的手牌抵挡。</li>' +
+            '</ol>' +
+            '<h3>实战四句诀</h3>' +
+            '<p>① 能一回合击杀或感化就不挨打；② 打不死先叠黑桃护盾，盾满后免费白嫖输出；③ 手牌告急靠方块补牌；④ 红桃把弃牌堆洗回酒馆底，防止抽干。</p>'
+        },
+        {
+          title: '花色与连招',
+          html:
+            '<h3>四大花色技能</h3>' +
+            '<div class="rule-suits">' +
+              '<div class="rs-item"><b class="is-red">♥ 红桃 · 治疗</b><span>从弃牌堆随机捞回「总点数」张牌，放回酒馆牌堆底。</span></div>' +
+              '<div class="rs-item"><b class="is-red">♦ 方块 · 摸牌</b><span>全队从你开始轮流摸牌，合计「总点数」张（手牌满上限则跳过）。</span></div>' +
+              '<div class="rs-item"><b>♣ 梅花 · 强攻</b><span>本次攻击造成的伤害翻倍（对邪异之源为 ×1.5）。</span></div>' +
+              '<div class="rs-item"><b>♠ 黑桃 · 防御</b><span>为当前君主累积「总点数」点减伤护盾，跨回合生效直至君主倒下。</span></div>' +
+            '</div>' +
+            '<h3>连招与宠物（A）</h3>' +
+            '<p><b>同点连招</b>：点数相同的 2–4 张牌可一同打出，但默认总点数不能超过 10（如两张 5、三张 3、四张 2）。不限花色，所含不同花色技能同时按总值触发。</p>' +
+            '<p><b>宠物配对</b>：宠物牌（A，算 1 点）可单出，也可与任意 1 张牌配对打出（如 A + 10 = 11，<b>不受 10 点上限限制</b>），两张牌的花色技能分别按总值结算。</p>'
+        },
+        {
+          title: '君主与深渊',
+          html:
+            '<h3>君主花色免疫</h3>' +
+            '<p>每位常规君主都会<b>免疫自身花色</b>的技能效果——打出同花色牌照常造成基础伤害，但该花色的回血/摸牌/加盾/梅花翻倍均不会触发。</p>' +
+            '<h3>小丑牌（Joker）</h3>' +
+            '<p>单独打出小丑牌可撕碎当前君主的花色免疫，且不结束你的回合，本回合仍可继续出牌。</p>' +
+            '<h3>终极 BOSS · 邪异之源</h3>' +
+            '<p>它拥有双层外壳：<b>免疫所有花色效果</b> + <b>受到的伤害减半</b>（花色效果也会被压制一半，梅花翻倍压为 ×1.5）。每 2 回合吞噬全场护盾并令反击 +5。</p>' +
+            '<p>小丑牌可以逐层剥除外壳；当双层壳尽碎或血量归零时，它将觉醒进入<b>暴怒二阶段</b>（满血复活，且每回合都会吞盾与反击 +5）。</p>'
+        },
+        {
+          title: '强化与快捷键',
+          html:
+            '<h3>四阶肉鸽强化</h3>' +
+            '<p>第 3 / 7 / 11 / 12 位君主倒下后，依次弹出 <b>N / R / SR / SSR</b> 三选一强化（SSR 仅在触发隐藏深渊时发放）。每位玩家各选一份，被动与主动技能归持有者独享，而牌面的抽牌、治疗与护盾由全队共享。</p>' +
+            '<h3>关于队友 AI</h3>' +
+            '<p><b>鱼宝</b>会自行计算伤害、护盾与承伤弃牌，并倾向迅速击杀君主；未来实装的<b>星喵</b>则会侧重精准控血感化。</p>' +
+            '<h3>当前游戏键位（可在「游戏设置」自定义）</h3>' +
+            '<div class="rule-keys">' +
+              '<div><span>打出选牌</span><kbd>' + fmt(k.play) + '</kbd></div>' +
+              '<div><span>弃牌承伤</span><kbd>' + fmt(k.hit) + '</kbd></div>' +
+              '<div><span>让过回合</span><kbd>' + fmt(k.pass) + '</kbd></div>' +
+              '<div><span>取消选牌</span><kbd>' + fmt(k.cancel) + '</kbd></div>' +
+              '<div><span>打开 / 关闭设置</span><kbd>' + fmt(k.settings) + '</kbd></div>' +
+              '<div><span>主动技能栏</span><kbd>' + fmt(k.skills[0]) + ' – ' + fmt(k.skills[8]) + '</kbd></div>' +
+            '</div>'
+        }
+      ];
+    }
+
+    function openHelp(tabIdx) {
+      if (typeof tabIdx === 'number') helpTab = tabIdx;
+      var chapters = getHelpChapters();
+      if (helpTab < 0 || helpTab >= chapters.length) helpTab = 0;
+
+      var nav = chapters.map(function (c, idx) {
+        return '<button type="button" class="help-tab' + (idx === helpTab ? ' is-on' : '') + '" data-help-tab="' + idx + '">' +
+          '<span class="ht-num">0' + (idx + 1) + '</span>' +
+          '<span>' + c.title + '</span>' +
+        '</button>';
+      }).join('');
+
+      openModal('help',
+        modalHeader('帮助与规则典籍', 'REGICIDE · CODEX') +
+        '<div class="tm-body help-layout">' +
+          '<aside class="help-nav">' + nav + '</aside>' +
+          '<article class="help-content">' + chapters[helpTab].html + '</article>' +
+        '</div>',
+        'is-wide'
+      );
+
+      bindModalClose();
+
+      var tabs = document.querySelectorAll('#tsModalShell [data-help-tab]');
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].addEventListener('click', function () {
+          Sound.play('select');
+          openHelp(Number(this.getAttribute('data-help-tab')) || 0);
+        });
+      }
+    }
+
+    /* ============================ 4. 游戏设置（音频 / 演出 / 键位） ============================ */
+
+    function openSettings() {
+      var st = Settings.get();
+      var fmt = Settings.formatKeyCode;
+
+      function sliderRow(id, label, sub, val, muted) {
+        return '<div class="set-row">' +
+          '<div class="set-label"><b>' + label + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</div>' +
+          '<div class="set-control">' +
+            '<button type="button" class="set-mute' + (muted ? ' is-muted' : '') + '" data-mute="' + id + '">' +
+              (muted ? '已静音' : '开启') +
+            '</button>' +
+            '<input type="range" min="0" max="100" step="1" value="' + val + '" class="set-slider" data-vol="' + id + '" />' +
+            '<span class="set-val" id="val_' + id + '">' + val + '%</span>' +
+          '</div>' +
+        '</div>';
+      }
+
+      var coreKeyOrder = ['play', 'hit', 'pass', 'cancel', 'settings'];
+      var coreKeysHTML = coreKeyOrder.map(function (act) {
+        return '<div class="kb-item">' +
+          '<span class="kb-name">' + Settings.KEY_LABELS[act] + '</span>' +
+          '<button type="button" class="kb-btn" data-kb="' + act + '">' + fmt(st.keys[act]) + '</button>' +
+        '</div>';
+      }).join('');
+
+      var skillKeysHTML = '';
+      for (var s = 0; s < 9; s++) {
+        skillKeysHTML += '<div class="kb-skill-item">' +
+          '<span>技能 ' + (s + 1) + '</span>' +
+          '<button type="button" class="kb-btn small" data-kb="skill_' + s + '">' + fmt(st.keys.skills[s]) + '</button>' +
+        '</div>';
+      }
+
+      openModal('settings',
+        modalHeader('游戏设置', 'SYSTEM SETTINGS') +
+        '<div class="tm-body set-body">' +
+          '<section class="set-section">' +
+            '<div class="set-sec-title">音频通道</div>' +
+            sliderRow('bgm', '音乐大小', '王座厅与深渊五档动态配乐', st.bgmVol, st.bgmMuted) +
+            sliderRow('sfx', '音效大小', '出牌、斩击、护盾与交互反馈', st.sfxVol, st.sfxMuted) +
+            sliderRow('voice', '语音大小', '已接入独立语音总线，后续配音自动生效', st.voiceVol, st.voiceMuted) +
+          '</section>' +
+          '<section class="set-section">' +
+            '<div class="set-sec-title">演出速度</div>' +
+            '<div class="set-row">' +
+              '<div class="set-label"><b>战斗特效与飞牌节奏</b><span>同时同步至对局顶栏快捷切换</span></div>' +
+              '<div class="seg-group" role="radiogroup" aria-label="演出速度">' +
+                '<button type="button" class="seg-btn' + (st.fxRate === 1 ? ' is-on' : '') + '" data-rate="1">×1 标准</button>' +
+                '<button type="button" class="seg-btn' + (st.fxRate === 2 ? ' is-on' : '') + '" data-rate="2">×2 疾速</button>' +
+                '<button type="button" class="seg-btn' + (st.fxRate === 4 ? ' is-on' : '') + '" data-rate="4">×4 瞬影</button>' +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+          '<section class="set-section">' +
+            '<div class="set-sec-head">' +
+              '<div class="set-sec-title" style="margin:0;">游戏键位</div>' +
+              '<button type="button" class="btn small" id="btnResetKeys">恢复默认键位</button>' +
+            '</div>' +
+            '<p class="set-hint">点击任意按键槽后按下新按键即可改绑（按 Esc 取消本次录键；打出与弃牌承伤可设相同键位，其余冲突将自动互换）。</p>' +
+            '<div class="kb-grid">' + coreKeysHTML + '</div>' +
+            '<div class="kb-skills-label">主动技能快捷栏</div>' +
+            '<div class="kb-skills-grid">' + skillKeysHTML + '</div>' +
+          '</section>' +
+          '<div class="set-footer">' +
+            '<button type="button" class="btn small" id="btnResetAllSettings">重置全部设置</button>' +
+            '<button type="button" class="btn primary" id="btnSettingsDone">保存并关闭</button>' +
+          '</div>' +
+        '</div>',
+        'is-wide'
+      );
+
+      bindModalClose();
+
+      var sliders = document.querySelectorAll('#tsModalShell [data-vol]');
+      for (var i = 0; i < sliders.length; i++) {
+        sliders[i].addEventListener('input', function () {
+          var kind = this.getAttribute('data-vol');
+          var v = Number(this.value);
+          var valEl = document.getElementById('val_' + kind);
+          if (valEl) valEl.textContent = v + '%';
+          if (kind === 'bgm') Settings.setBgmVol(v);
+          else if (kind === 'sfx') Settings.setSfxVol(v);
+          else if (kind === 'voice') Settings.setVoiceVol(v);
+          // 同步静音按钮视觉
+          var mb = document.querySelector('#tsModalShell [data-mute="' + kind + '"]');
+          if (mb && v > 0) { mb.classList.remove('is-muted'); mb.textContent = '开启'; }
+        });
+        sliders[i].addEventListener('change', function () {
+          var kind = this.getAttribute('data-vol');
+          if (kind === 'sfx') { Sound.unlock(); Sound.play('select'); }
+        });
+      }
+
+      var mutes = document.querySelectorAll('#tsModalShell [data-mute]');
+      for (var m = 0; m < mutes.length; m++) {
+        mutes[m].addEventListener('click', function () {
+          var kind = this.getAttribute('data-mute');
+          var cur = Settings.get();
+          if (kind === 'bgm') Settings.setBgmMuted(!cur.bgmMuted);
+          else if (kind === 'sfx') Settings.setSfxMuted(!cur.sfxMuted);
+          else if (kind === 'voice') Settings.setVoiceMuted(!cur.voiceMuted);
+          var after = Settings.get();
+          var isM = kind === 'bgm' ? after.bgmMuted : (kind === 'sfx' ? after.sfxMuted : after.voiceMuted);
+          this.classList.toggle('is-muted', isM);
+          this.textContent = isM ? '已静音' : '开启';
+        });
+      }
+
+      var rates = document.querySelectorAll('#tsModalShell [data-rate]');
+      for (var r = 0; r < rates.length; r++) {
+        rates[r].addEventListener('click', function () {
+          var v = Number(this.getAttribute('data-rate')) || 1;
+          Settings.setFxRate(v);
+          Sound.play('select');
+          for (var j = 0; j < rates.length; j++) {
+            rates[j].classList.toggle('is-on', Number(rates[j].getAttribute('data-rate')) === v);
+          }
+        });
+      }
+
+      var kbBtns = document.querySelectorAll('#tsModalShell [data-kb]');
+      for (var b = 0; b < kbBtns.length; b++) {
+        kbBtns[b].addEventListener('click', function () {
+          var target = this.getAttribute('data-kb');
+          startCaptureKey(target, this);
+        });
+      }
+
+      var rk = document.getElementById('btnResetKeys');
+      if (rk) rk.addEventListener('click', function () {
+        Settings.resetKeys();
+        toast('已恢复默认键位');
+        openSettings();
+      });
+
+      var ra = document.getElementById('btnResetAllSettings');
+      if (ra) ra.addEventListener('click', function () {
+        Settings.resetAll();
+        toast('已重置全部设置');
+        openSettings();
+      });
+
+      var done = document.getElementById('btnSettingsDone');
+      if (done) done.addEventListener('click', closeModal);
+    }
+
+    function startCaptureKey(target, btnEl) {
+      // 取消前一个录键状态
+      var prev = document.querySelector('#tsModalShell .kb-btn.is-capturing');
+      if (prev) {
+        prev.classList.remove('is-capturing');
+        prev.textContent = Settings.formatKeyCode(Settings.getKey(prev.getAttribute('data-kb')));
+      }
+      capturingTarget = target;
+      if (btnEl) {
+        btnEl.classList.add('is-capturing');
+        btnEl.textContent = '请按键…';
+      }
+    }
+
+    function handleCaptureKeyEvent(e) {
+      if (!capturingTarget) return false;
+      e.preventDefault();
+      e.stopPropagation();
+      var code = Settings.eventCode(e);
+      if (!code) return true;
+      // 忽略纯修饰键
+      if (/^(Shift|Control|Alt|Meta)(Left|Right)$/.test(code)) return true;
+      // 按 Esc：若不是在绑「取消选牌」，则取消本次录键；若是在绑「取消选牌」，允许绑回 Escape
+      if (code === 'Escape' && capturingTarget !== 'cancel') {
+        capturingTarget = null;
+        openSettings();
+        return true;
+      }
+      var target = capturingTarget;
+      capturingTarget = null;
+      var res = Settings.setKey(target, code);
+      if (res.ok) {
+        Sound.play('select');
+        if (res.swapped) toast('已绑定为 ' + Settings.formatKeyCode(code) + '（与「' + res.swapped + '」互换）');
+        else toast('已绑定为 ' + Settings.formatKeyCode(code));
+      }
+      openSettings();
+      return true;
+    }
+
+    function toggleSettings() {
+      if (currentModal === 'settings') closeModal();
+      else openSettings();
+    }
+
+    /* ============================ 5. 游戏 CG（CG 画廊 + 敌方图鉴） ============================ */
+
+    function openGallery(tab) {
+      if (tab === 'cg' || tab === 'enemy') galleryTab = tab;
+      var cp = Gallery.cgProgress();
+      var ep = Gallery.enemyProgress();
+
+      var contentHTML = '';
+      if (galleryTab === 'cg') {
+        var stories = Gallery.CG_ITEMS.filter(function (x) { return x.category === 'story'; });
+        var endings = Gallery.CG_ITEMS.filter(function (x) { return x.category === 'ending'; });
+
+        function renderCgGrid(items) {
+          return '<div class="cg-grid">' + items.map(function (item) {
+            var ok = Gallery.isCGUnlocked(item.id);
+            return '<button type="button" class="cg-card' + (ok ? ' is-open' : ' is-locked') + '" data-cg-id="' + item.id + '">' +
+              '<div class="cg-thumb">' +
+                (ok
+                  ? '<img src="' + item.img + '" alt="' + item.title + '" draggable="false" />'
+                  : '<div class="cg-seal"><span>✦</span><i>尚未解锁</i></div>') +
+              '</div>' +
+              '<div class="cg-meta">' +
+                '<span class="cg-tag">' + item.tag + '</span>' +
+                '<b>' + (ok ? item.title : '未解锁 CG') + '</b>' +
+                (!ok ? '<small>' + item.hint + '</small>' : '') +
+              '</div>' +
+            '</button>';
+          }).join('') + '</div>';
+        }
+
+        contentHTML =
+          '<div class="gal-bar">' +
+            '<span class="gal-summary">已收录 CG <b>' + cp.unlocked + '</b> / ' + cp.total + '</span>' +
+            '<button type="button" class="btn small primary" id="btnReplayComicFromGal">▸ 重温开幕剧情</button>' +
+          '</div>' +
+          '<div class="gal-group-title">开幕剧情 CG</div>' +
+          renderCgGrid(stories) +
+          '<div class="gal-group-title" style="margin-top:22px;">结局 CG</div>' +
+          renderCgGrid(endings);
+      } else {
+        var groups = [
+          { key: 'J', title: '骑士团 · JACK' },
+          { key: 'Q', title: '王后殿 · QUEEN' },
+          { key: 'K', title: '王座厅 · KING' },
+          { key: 'V', title: '深渊终焉 · VOID' }
+        ];
+        contentHTML = '<div class="gal-bar"><span class="gal-summary">已遭遇强敌 <b>' + ep.unlocked + '</b> / ' + ep.total + '</span>' +
+          '<span class="gal-tip">在牌局中遭遇对应君主或深渊即可永久载入图鉴</span></div>';
+
+        groups.forEach(function (g) {
+          var list = Gallery.ENEMY_ITEMS.filter(function (x) { return x.group === g.key; });
+          contentHTML += '<div class="gal-group-title">' + g.title + '</div><div class="enemy-grid">' +
+            list.map(function (en) {
+              var rec = Gallery.enemyRecord(en.id);
+              var s = SUITS[en.suit] || { sym: '✶', color: 'black' };
+              return '<button type="button" class="enemy-card' + (rec.seen ? ' is-open' : ' is-locked') + (s.color === 'red' ? ' c-red' : '') + '" data-enemy-id="' + en.id + '">' +
+                '<div class="ec-art">' +
+                  (rec.seen
+                    ? '<img src="' + en.img + '" alt="' + en.name + '" draggable="false" />'
+                    : '<div class="ec-unknown"><span>?</span><i>尚未遭遇</i></div>') +
+                  '<div class="ec-badge">' + en.rank + (en.suit !== 'V' ? s.sym : '') + '</div>' +
+                '</div>' +
+                '<div class="ec-foot">' +
+                  '<b>' + (rec.seen ? en.name : '未知君主') + '</b>' +
+                  '<span>' + (rec.seen ? ('感化 ' + (rec.tames || 0) + ' · 击杀 ' + (rec.kills || 0)) : '待探索') + '</span>' +
+                '</div>' +
+              '</button>';
+            }).join('') +
+          '</div>';
+        });
+      }
+
+      openModal('gallery',
+        modalHeader('游戏 CG 与图鉴', 'GALLERY & BESTIARY') +
+        '<div class="tm-tabs">' +
+          '<button type="button" class="tm-tab' + (galleryTab === 'cg' ? ' is-on' : '') + '" data-gal-tab="cg">CG 画廊 <i>' + cp.unlocked + '/' + cp.total + '</i></button>' +
+          '<button type="button" class="tm-tab' + (galleryTab === 'enemy' ? ' is-on' : '') + '" data-gal-tab="enemy">敌方图鉴 <i>' + ep.unlocked + '/' + ep.total + '</i></button>' +
+        '</div>' +
+        '<div class="tm-body">' + contentHTML + '</div>',
+        'is-wide'
+      );
+
+      bindModalClose();
+
+      var tabs = document.querySelectorAll('#tsModalShell [data-gal-tab]');
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].addEventListener('click', function () {
+          Sound.play('select');
+          openGallery(this.getAttribute('data-gal-tab'));
+        });
+      }
+
+      var replay = document.getElementById('btnReplayComicFromGal');
+      if (replay) replay.addEventListener('click', function () {
+        comicReturnToGallery = true;
+        closeModal();
+        showComic();
+      });
+
+      var cgCards = document.querySelectorAll('#tsModalShell [data-cg-id]');
+      for (var c = 0; c < cgCards.length; c++) {
+        cgCards[c].addEventListener('click', function () {
+          var id = this.getAttribute('data-cg-id');
+          if (!Gallery.isCGUnlocked(id)) {
+            toast('该 CG 尚未解锁，请先在游戏中达成对应条件');
+            return;
+          }
+          Sound.play('select');
+          openCgLightbox(id);
+        });
+      }
+
+      var enCards = document.querySelectorAll('#tsModalShell [data-enemy-id]');
+      for (var e = 0; e < enCards.length; e++) {
+        enCards[e].addEventListener('click', function () {
+          var id = this.getAttribute('data-enemy-id');
+          var rec = Gallery.enemyRecord(id);
+          if (!rec.seen) {
+            toast('尚未在对局中遭遇此敌方单位');
+            return;
+          }
+          Sound.play('select');
+          openEnemyLightbox(id);
+        });
+      }
+    }
+
+    function openCgLightbox(id) {
+      var unlocked = Gallery.CG_ITEMS.filter(function (x) { return Gallery.isCGUnlocked(x.id); });
+      var idx = 0;
+      for (var i = 0; i < unlocked.length; i++) {
+        if (unlocked[i].id === id) { idx = i; break; }
+      }
+      var item = unlocked[idx];
+      if (!item) return;
+
+      var lb = document.getElementById('cgLightbox');
+      var box = document.getElementById('cgLbBox');
+      if (!lb || !box) return;
+
+      box.innerHTML =
+        '<div class="cglb-wrap">' +
+          '<button type="button" class="cglb-close" id="cgLbClose" aria-label="关闭">✕</button>' +
+          (unlocked.length > 1 ? '<button type="button" class="cglb-nav prev" id="cgLbPrev" aria-label="上一张">‹</button>' : '') +
+          '<div class="cglb-media"><img src="' + item.img + '" alt="' + item.title + '" draggable="false" /></div>' +
+          (unlocked.length > 1 ? '<button type="button" class="cglb-nav next" id="cgLbNext" aria-label="下一张">›</button>' : '') +
+          '<div class="cglb-info">' +
+            '<div class="cglb-tag">' + item.tag + ' · ' + (idx + 1) + ' / ' + unlocked.length + '</div>' +
+            '<h3>' + item.title + '</h3>' +
+            '<p class="cglb-zh">' + item.caption + '</p>' +
+            (item.en ? '<p class="cglb-en">' + item.en + '</p>' : '') +
+          '</div>' +
+        '</div>';
+      lb.style.display = 'flex';
+
+      var cl = document.getElementById('cgLbClose');
+      if (cl) cl.addEventListener('click', closeLightbox);
+      var prev = document.getElementById('cgLbPrev');
+      if (prev) prev.addEventListener('click', function () {
+        openCgLightbox(unlocked[(idx - 1 + unlocked.length) % unlocked.length].id);
+      });
+      var next = document.getElementById('cgLbNext');
+      if (next) next.addEventListener('click', function () {
+        openCgLightbox(unlocked[(idx + 1) % unlocked.length].id);
+      });
+    }
+
+    function openEnemyLightbox(id) {
+      var en = null;
+      for (var i = 0; i < Gallery.ENEMY_ITEMS.length; i++) {
+        if (Gallery.ENEMY_ITEMS[i].id === id) { en = Gallery.ENEMY_ITEMS[i]; break; }
+      }
+      if (!en) return;
+      var rec = Gallery.enemyRecord(en.id);
+      var s = SUITS[en.suit] || { sym: '✶', name: '邪异' };
+
+      var lb = document.getElementById('cgLightbox');
+      var box = document.getElementById('cgLbBox');
+      if (!lb || !box) return;
+
+      box.innerHTML =
+        '<div class="cglb-enemy">' +
+          '<button type="button" class="cglb-close" id="cgLbClose" aria-label="关闭">✕</button>' +
+          '<div class="cglb-en-img"><img src="' + en.img + '" alt="' + en.name + '" draggable="false" /></div>' +
+          '<div class="cglb-en-body">' +
+            '<div class="cglb-tag">' + en.groupName + '</div>' +
+            '<h3>' + en.rank + (en.suit !== 'V' ? s.sym + ' ' : ' ') + en.name + '</h3>' +
+            '<p class="cglb-en-flavor">「' + en.flavor + '」</p>' +
+            '<div class="cglb-en-stats">' +
+              '<div><span>基础生命</span><b>' + en.hp + '</b></div>' +
+              '<div><span>基础反击</span><b>' + en.atk + '</b></div>' +
+              '<div><span>历史感化</span><b>' + (rec.tames || 0) + '</b></div>' +
+              '<div><span>历史击杀</span><b>' + (rec.kills || 0) + '</b></div>' +
+            '</div>' +
+            '<div class="cglb-en-sec"><b>特性与免疫</b><p>' + en.immune + '</p></div>' +
+            '<div class="cglb-en-sec"><b>档案记录</b><p>' + en.mechanics + '</p></div>' +
+          '</div>' +
+        '</div>';
+      lb.style.display = 'flex';
+
+      var cl = document.getElementById('cgLbClose');
+      if (cl) cl.addEventListener('click', closeLightbox);
+    }
+
+    function closeLightbox() {
+      var lb = document.getElementById('cgLightbox');
+      if (lb) lb.style.display = 'none';
+    }
+
+    /* ============================ 6. 成就（预留殿堂） ============================ */
+
+    function openAchievements() {
+      var previews = Achievements.PREVIEW_LIST.map(function (a) {
+        return '<div class="ach-item">' +
+          '<div class="ach-seal">✦</div>' +
+          '<div class="ach-text"><b>' + a.title + '</b><p>' + a.desc + '</p></div>' +
+          '<span class="ach-state">待开启</span>' +
+        '</div>';
+      }).join('');
+
+      openModal('achievements',
+        modalHeader('成就殿堂', 'HALL OF ACHIEVEMENTS') +
+        '<div class="tm-body ach-body">' +
+          '<div class="ach-banner">' +
+            '<div class="ach-crest">✶</div>' +
+            '<h3>成就系统正在镌刻之中</h3>' +
+            '<p>后续更新将正式实装完整的成就追踪与奖励徽章，以下为首批规划中的荣耀印记预览：</p>' +
+          '</div>' +
+          '<div class="ach-list">' + previews + '</div>' +
+        '</div>'
+      );
+      bindModalClose();
+    }
+
+    /* ============================ 7. 结束游戏（谢幕幕布） ============================ */
+
+    function triggerExitGame() {
+      if (G && G.phase !== 'over' && typeof SaveManager !== 'undefined') SaveManager.autoSave();
+      Sound.stopBgm();
+      closeLightbox();
+      closeModal();
+      var fw = document.getElementById('farewellScreen');
+      if (fw) {
+        fw.style.display = 'flex';
+        fw.setAttribute('aria-hidden', 'false');
+      }
+      setTimeout(function () {
+        try { window.close(); } catch (e) {}
+      }, 120);
+    }
+
+    /* ============================ 键盘导航与初始化 ============================ */
+
+    function handleGlobalKey(e) {
+      // 1. 若正在设置页录键，最高优先级接管
+      if (capturingTarget) return handleCaptureKeyEvent(e);
+
+      // 2. 灯箱打开时 Esc 关闭灯箱
+      var lb = document.getElementById('cgLightbox');
+      if (lb && lb.style.display !== 'none') {
+        if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+        return true;
+      }
+
+      // 3. 开幕漫画打开时交给漫画逻辑
+      var comic = document.getElementById('comic');
+      if (comic && comic.style.display === 'block') {
+        if (e.key === 'Escape') { e.preventDefault(); closeComic(); return true; }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); comicNextPage(); return true; }
+        return true;
+      }
+
+      // 4. 谢幕页打开时
+      var fw = document.getElementById('farewellScreen');
+      if (fw && fw.style.display !== 'none') {
+        if (e.key === 'Escape' || e.key === 'Enter') {
+          e.preventDefault();
+          fw.style.display = 'none';
+          showHome();
+        }
+        return true;
+      }
+
+      // 5. 全局快捷键：打开 / 关闭设置
+      if (typeof Settings !== 'undefined' && Settings.matches(e, 'settings')) {
+        var tag = document.activeElement && document.activeElement.tagName;
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+          e.preventDefault();
+          toggleSettings();
+          return true;
+        }
+      }
+
+      // 6. 二级弹层打开时 Esc 关闭
+      if (currentModal) {
+        if (e.key === 'Escape') { e.preventDefault(); closeModal(); }
+        return true;
+      }
+
+      // 7. 开始界面主菜单方向键导航
+      if (document.body.classList.contains('in-title')) {
+        var items = document.querySelectorAll('#tsMenu .ts-item');
+        if (!items.length) return true;
+        if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+          e.preventDefault();
+          menuFocusIdx = (menuFocusIdx + 1) % items.length;
+          items[menuFocusIdx].focus();
+          Sound.play('select');
+        } else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+          e.preventDefault();
+          menuFocusIdx = (menuFocusIdx - 1 + items.length) % items.length;
+          items[menuFocusIdx].focus();
+          Sound.play('select');
+        }
+        return true;
+      }
+
+      return false;
+    }
+
+    function bindEvents() {
+      if (!HAS_DOM) return;
+      var menu = document.getElementById('tsMenu');
+      if (menu) {
+        var items = menu.querySelectorAll('.ts-item');
+        for (var i = 0; i < items.length; i++) {
+          (function (idx, btn) {
+            btn.addEventListener('mouseenter', function () {
+              menuFocusIdx = idx;
+            });
+            btn.addEventListener('click', function () {
+              Sound.unlock();
+              var act = btn.getAttribute('data-ts-action');
+              if (act === 'start') openDifficultySelect();
+              else if (act === 'load') openSaves('title');
+              else if (act === 'help') openHelp(0);
+              else if (act === 'settings') openSettings();
+              else if (act === 'gallery') openGallery('cg');
+              else if (act === 'achievements') openAchievements();
+              else if (act === 'exit') triggerExitGame();
+            });
+          })(i, items[i]);
+        }
+      }
+
+      var mb = document.getElementById('tsModalBackdrop');
+      if (mb) mb.addEventListener('click', closeModal);
+
+      var lb = document.getElementById('cgLbBackdrop');
+      if (lb) lb.addEventListener('click', closeLightbox);
+
+      var fwBtn = document.getElementById('fwReturnBtn');
+      if (fwBtn) fwBtn.addEventListener('click', function () {
+        var fw = document.getElementById('farewellScreen');
+        if (fw) fw.style.display = 'none';
+        showHome();
+      });
+    }
+
+    function consumeComicReturn() {
+      if (comicReturnToGallery) {
+        comicReturnToGallery = false;
+        openGallery('cg');
+        return true;
+      }
+      return false;
+    }
+
+    return {
+      bindEvents: bindEvents,
+      showHome: showHome,
+      enterBattle: enterBattle,
+      returnToTitle: returnToTitle,
+      openDifficultySelect: openDifficultySelect,
+      openSaves: openSaves,
+      openHelp: openHelp,
+      openSettings: openSettings,
+      toggleSettings: toggleSettings,
+      openGallery: openGallery,
+      openAchievements: openAchievements,
+      closeModal: closeModal,
+      handleGlobalKey: handleGlobalKey,
+      consumeComicReturn: consumeComicReturn,
+      isCapturingKey: function () { return !!capturingTarget; },
+      isModalOpen: function () { return !!currentModal; }
+    };
+  })();
+
   // >>> js/main.js
   /* ============================ 初始化 ============================ */
 
   function init() {
+    if (typeof Settings !== 'undefined' && Settings) Settings.applyToRuntime();
+    if (typeof TitleUI !== 'undefined' && TitleUI) TitleUI.bindEvents();
+
     var row = $('#playersRow');
     if (row) row.addEventListener('click', onCardClick);
 
@@ -6323,56 +10172,73 @@
 
     var bb = $('#btnBgm');
     if (bb) {
-      bb.classList.toggle('off', !Sound.bgmOn());
       bb.addEventListener('click', function () {
-        Sound.setBgm(!Sound.bgmOn());
-        bb.classList.toggle('off', !Sound.bgmOn());
+        var cur = Settings.get();
+        Settings.setBgmMuted(!cur.bgmMuted);
       });
     }
     var bsx = $('#btnSfx');
     if (bsx) {
-      bsx.classList.toggle('off', !Sound.sfxOn());
       bsx.addEventListener('click', function () {
-        Sound.setSfx(!Sound.sfxOn());
-        bsx.classList.toggle('off', !Sound.sfxOn());
+        var cur = Settings.get();
+        Settings.setSfxMuted(!cur.sfxMuted);
       });
     }
     var bfx = $('#btnFx');
     if (bfx) {
-      var fxLabel = function () { bfx.textContent = '演 ×' + FX.getRate(); };
-      fxLabel();
       bfx.addEventListener('click', function () {
         var r = FX.getRate();
-        FX.setRate(r === 1 ? 2 : (r === 2 ? 4 : 1));
-        fxLabel();
+        Settings.setFxRate(r === 1 ? 2 : (r === 2 ? 4 : 1));
       });
     }
+    Settings.syncTopbarButtons();
 
     document.addEventListener('pointerdown', function () { Sound.unlock(); }, { once: true });
     document.addEventListener('click', function (e) {
-      if (e.target && e.target.closest && e.target.closest('.btn')) Sound.play('click');
+      if (e.target && e.target.closest && e.target.closest('.btn, .ts-item, .diff-card, .partner-card, .hotseat-btn')) {
+        Sound.play('click');
+      }
     });
 
     var br = $('#btnRestart');
     if (br) br.addEventListener('click', function () {
-      if (!G) { showStartOverlay(); return; }
+      if (!G) { TitleUI.openDifficultySelect(); return; }
       openPanel(
         '<div class="result-big" style="font-size:20px;color:#e0c887;">重新开始？</div>' +
-        '<p class="ov-text" style="margin-top:18px;">当前这局的进度会丢掉。</p>' +
+        '<p class="ov-text" style="margin-top:18px;">将返回难度选择重新开局（自动存档仍会保留本次进度前的一刻）。</p>' +
         '<div class="ov-btns">' +
-          '<button class="btn primary" id="rsYes">重开</button>' +
+          '<button class="btn primary" id="rsYes">重新开局</button>' +
           '<button class="btn" id="rsNo">继续这局</button>' +
         '</div>'
       );
       document.querySelector('#rsYes').addEventListener('click', function () {
         closePanel();
-        showStartOverlay();
+        TitleUI.returnToTitle();
+        TitleUI.openDifficultySelect();
       });
       document.querySelector('#rsNo').addEventListener('click', closePanel);
     });
 
     var bs = $('#btnRules'); if (bs) bs.addEventListener('click', showRules);
     var bsk = $('#btnSkills'); if (bsk) bsk.addEventListener('click', showSkillsPanel);
+    var bsv = $('#btnSave'); if (bsv) bsv.addEventListener('click', function () { TitleUI.openSaves('battle'); });
+    var bst = $('#btnSettings'); if (bst) bst.addEventListener('click', function () { TitleUI.openSettings(); });
+    var btm = $('#btnTitleMenu'); if (btm) btm.addEventListener('click', function () {
+      if (!G || G.phase === 'over') { TitleUI.returnToTitle(); return; }
+      openPanel(
+        '<div class="result-big" style="font-size:20px;color:#e0c887;">返回开始界面？</div>' +
+        '<p class="ov-text" style="margin-top:18px;">当前进度会自动写入「自动存档」，随时可以从「读取存档」继续。</p>' +
+        '<div class="ov-btns">' +
+          '<button class="btn primary" id="tmYes">保存并返回</button>' +
+          '<button class="btn" id="tmNo">留在牌桌</button>' +
+        '</div>'
+      );
+      document.querySelector('#tmYes').addEventListener('click', function () {
+        closePanel();
+        TitleUI.returnToTitle();
+      });
+      document.querySelector('#tmNo').addEventListener('click', closePanel);
+    });
 
     var eb = $('#endBtn');
     if (eb) eb.addEventListener('click', function () {
@@ -6387,6 +10253,7 @@
 
     var cn = $('#comicNext'); if (cn) cn.addEventListener('click', comicNextPage);
     var ck = $('#comicSkip'); if (ck) ck.addEventListener('click', closeComic);
+    var ckt = $('#comicSkipTop'); if (ckt) ckt.addEventListener('click', closeComic);
     var cimg = $('#comicImg'); if (cimg) cimg.addEventListener('click', comicNextPage);
     var cbox = $('#comic');
     if (cbox) cbox.addEventListener('pointerdown', function () { Sound.unlock(); });
@@ -6407,8 +10274,12 @@
       return;
     }
 
-    if (!introSeen()) showComic();
-    else showStartOverlay();
+    if (!introSeen()) {
+      TitleUI.showHome();
+      showComic();
+    } else {
+      TitleUI.showHome();
+    }
   }
 
   /* 对外暴露，方便测试和二次开发 */
@@ -6441,6 +10312,10 @@
     takeUpgrade: takeUpgrade,
     endGame: endGame,
     fx: FX,
+    settings: Settings,
+    saves: SaveManager,
+    gallery: Gallery,
+    title: TitleUI,
     endingType: endingType,
     activeSkills: function () { return ACTIVE_SKILLS; },
     render: render

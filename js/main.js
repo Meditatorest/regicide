@@ -4,6 +4,9 @@
 /* ============================ 初始化 ============================ */
 
 function init() {
+  if (typeof Settings !== 'undefined' && Settings) Settings.applyToRuntime();
+  if (typeof TitleUI !== 'undefined' && TitleUI) TitleUI.bindEvents();
+
   var row = $('#playersRow');
   if (row) row.addEventListener('click', onCardClick);
 
@@ -20,56 +23,73 @@ function init() {
 
   var bb = $('#btnBgm');
   if (bb) {
-    bb.classList.toggle('off', !Sound.bgmOn());
     bb.addEventListener('click', function () {
-      Sound.setBgm(!Sound.bgmOn());
-      bb.classList.toggle('off', !Sound.bgmOn());
+      var cur = Settings.get();
+      Settings.setBgmMuted(!cur.bgmMuted);
     });
   }
   var bsx = $('#btnSfx');
   if (bsx) {
-    bsx.classList.toggle('off', !Sound.sfxOn());
     bsx.addEventListener('click', function () {
-      Sound.setSfx(!Sound.sfxOn());
-      bsx.classList.toggle('off', !Sound.sfxOn());
+      var cur = Settings.get();
+      Settings.setSfxMuted(!cur.sfxMuted);
     });
   }
   var bfx = $('#btnFx');
   if (bfx) {
-    var fxLabel = function () { bfx.textContent = '演 ×' + FX.getRate(); };
-    fxLabel();
     bfx.addEventListener('click', function () {
       var r = FX.getRate();
-      FX.setRate(r === 1 ? 2 : (r === 2 ? 4 : 1));
-      fxLabel();
+      Settings.setFxRate(r === 1 ? 2 : (r === 2 ? 4 : 1));
     });
   }
+  Settings.syncTopbarButtons();
 
   document.addEventListener('pointerdown', function () { Sound.unlock(); }, { once: true });
   document.addEventListener('click', function (e) {
-    if (e.target && e.target.closest && e.target.closest('.btn')) Sound.play('click');
+    if (e.target && e.target.closest && e.target.closest('.btn, .ts-item, .diff-card, .partner-card, .hotseat-btn')) {
+      Sound.play('click');
+    }
   });
 
   var br = $('#btnRestart');
   if (br) br.addEventListener('click', function () {
-    if (!G) { showStartOverlay(); return; }
+    if (!G) { TitleUI.openDifficultySelect(); return; }
     openPanel(
       '<div class="result-big" style="font-size:20px;color:#e0c887;">重新开始？</div>' +
-      '<p class="ov-text" style="margin-top:18px;">当前这局的进度会丢掉。</p>' +
+      '<p class="ov-text" style="margin-top:18px;">将返回难度选择重新开局（自动存档仍会保留本次进度前的一刻）。</p>' +
       '<div class="ov-btns">' +
-        '<button class="btn primary" id="rsYes">重开</button>' +
+        '<button class="btn primary" id="rsYes">重新开局</button>' +
         '<button class="btn" id="rsNo">继续这局</button>' +
       '</div>'
     );
     document.querySelector('#rsYes').addEventListener('click', function () {
       closePanel();
-      showStartOverlay();
+      TitleUI.returnToTitle();
+      TitleUI.openDifficultySelect();
     });
     document.querySelector('#rsNo').addEventListener('click', closePanel);
   });
 
   var bs = $('#btnRules'); if (bs) bs.addEventListener('click', showRules);
   var bsk = $('#btnSkills'); if (bsk) bsk.addEventListener('click', showSkillsPanel);
+  var bsv = $('#btnSave'); if (bsv) bsv.addEventListener('click', function () { TitleUI.openSaves('battle'); });
+  var bst = $('#btnSettings'); if (bst) bst.addEventListener('click', function () { TitleUI.openSettings(); });
+  var btm = $('#btnTitleMenu'); if (btm) btm.addEventListener('click', function () {
+    if (!G || G.phase === 'over') { TitleUI.returnToTitle(); return; }
+    openPanel(
+      '<div class="result-big" style="font-size:20px;color:#e0c887;">返回开始界面？</div>' +
+      '<p class="ov-text" style="margin-top:18px;">当前进度会自动写入「自动存档」，随时可以从「读取存档」继续。</p>' +
+      '<div class="ov-btns">' +
+        '<button class="btn primary" id="tmYes">保存并返回</button>' +
+        '<button class="btn" id="tmNo">留在牌桌</button>' +
+      '</div>'
+    );
+    document.querySelector('#tmYes').addEventListener('click', function () {
+      closePanel();
+      TitleUI.returnToTitle();
+    });
+    document.querySelector('#tmNo').addEventListener('click', closePanel);
+  });
 
   var eb = $('#endBtn');
   if (eb) eb.addEventListener('click', function () {
@@ -84,6 +104,7 @@ function init() {
 
   var cn = $('#comicNext'); if (cn) cn.addEventListener('click', comicNextPage);
   var ck = $('#comicSkip'); if (ck) ck.addEventListener('click', closeComic);
+  var ckt = $('#comicSkipTop'); if (ckt) ckt.addEventListener('click', closeComic);
   var cimg = $('#comicImg'); if (cimg) cimg.addEventListener('click', comicNextPage);
   var cbox = $('#comic');
   if (cbox) cbox.addEventListener('pointerdown', function () { Sound.unlock(); });
@@ -104,8 +125,12 @@ function init() {
     return;
   }
 
-  if (!introSeen()) showComic();
-  else showStartOverlay();
+  if (!introSeen()) {
+    TitleUI.showHome();
+    showComic();
+  } else {
+    TitleUI.showHome();
+  }
 }
 
 /* 对外暴露，方便测试和二次开发 */
@@ -138,6 +163,10 @@ var API = {
   takeUpgrade: takeUpgrade,
   endGame: endGame,
   fx: FX,
+  settings: Settings,
+  saves: SaveManager,
+  gallery: Gallery,
+  title: TitleUI,
   endingType: endingType,
   activeSkills: function () { return ACTIVE_SKILLS; },
   render: render

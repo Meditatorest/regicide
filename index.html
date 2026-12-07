@@ -6,9 +6,112 @@
 <title>弑君者 · Regicide</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body class="in-title">
 <div id="voidBg"></div>
 <div id="voidFlash"></div>
+
+<!-- ============================ 绯夜哥特 · 全屏开始界面 ============================ -->
+<div id="titleScreen" class="title-screen" aria-label="弑君者开始界面">
+  <div class="ts-bg" aria-hidden="true"></div>
+  <div class="ts-vignette" aria-hidden="true"></div>
+  <canvas id="tsParticles" class="ts-particles" aria-hidden="true"></canvas>
+
+  <!-- 左侧：精雕主标题与 7 项大作级无框哥特菜单 -->
+  <div class="ts-left">
+    <header class="ts-brand">
+      <div class="ts-crest" aria-hidden="true">
+        <svg viewBox="0 0 220 34" width="220" height="34" fill="none">
+          <path d="M6 17H74M146 17H214" stroke="url(#goldLine)" stroke-width="1" stroke-opacity="0.72"/>
+          <path d="M90 24L95 11L104 18L110 6L116 18L125 11L130 24Z" stroke="#e4c279" stroke-width="1.35" fill="rgba(216,179,106,0.12)"/>
+          <path d="M88 26.5H132" stroke="#c99c4e" stroke-width="1.2"/>
+          <path d="M110 2L112.5 5.5L110 9L107.5 5.5Z" fill="#d93b52"/>
+          <path d="M77 17L82 13.5L87 17L82 20.5Z" fill="#d8b36a" fill-opacity="0.75"/>
+          <path d="M133 17L138 13.5L143 17L138 20.5Z" fill="#d8b36a" fill-opacity="0.75"/>
+          <defs>
+            <linearGradient id="goldLine" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#d8b36a" stop-opacity="0"/>
+              <stop offset="0.35" stop-color="#d8b36a" stop-opacity="0.9"/>
+              <stop offset="0.65" stop-color="#d8b36a" stop-opacity="0.9"/>
+              <stop offset="1" stop-color="#d8b36a" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h1 class="ts-title">弑 君 者</h1>
+      <div class="ts-en">R E G I C I D E</div>
+      <p class="ts-tagline">十二王座沉沦暗夜，以扑克为刃——斩落，抑或唤醒。</p>
+    </header>
+
+    <nav class="ts-menu" id="tsMenu" aria-label="主菜单">
+      <button type="button" class="ts-item is-primary" data-ts-action="start">
+        <span class="ts-mark" aria-hidden="true">◆</span>
+        <span class="ts-label">开始游戏</span>
+        <span class="ts-sub">NEW JOURNEY</span>
+      </button>
+      <button type="button" class="ts-item" data-ts-action="load" id="tsBtnLoad">
+        <span class="ts-mark" aria-hidden="true">◇</span>
+        <span class="ts-label">读取存档</span>
+        <span class="ts-sub" id="tsLoadMeta">CONTINUE</span>
+      </button>
+      <button type="button" class="ts-item" data-ts-action="help">
+        <span class="ts-mark" aria-hidden="true">◇</span>
+        <span class="ts-label">帮助</span>
+        <span class="ts-sub">RULES &amp; LORE</span>
+      </button>
+      <button type="button" class="ts-item" data-ts-action="settings">
+        <span class="ts-mark" aria-hidden="true">◇</span>
+        <span class="ts-label">游戏设置</span>
+        <span class="ts-sub">SETTINGS</span>
+      </button>
+      <button type="button" class="ts-item" data-ts-action="gallery">
+        <span class="ts-mark" aria-hidden="true">◇</span>
+        <span class="ts-label">游戏 CG</span>
+        <span class="ts-sub" id="tsGalleryMeta">ARCHIVE</span>
+      </button>
+      <button type="button" class="ts-item is-muted" data-ts-action="achievements">
+        <span class="ts-mark" aria-hidden="true">◇</span>
+        <span class="ts-label">成就</span>
+        <span class="ts-sub">COMING SOON</span>
+      </button>
+      <button type="button" class="ts-item is-exit" data-ts-action="exit">
+        <span class="ts-mark" aria-hidden="true">◇</span>
+        <span class="ts-label">结束游戏</span>
+        <span class="ts-sub">LEAVE THRONE</span>
+      </button>
+    </nav>
+
+    <footer class="ts-foot">
+      <span>方向键 / 鼠标选择</span>
+      <span class="ts-sep">·</span>
+      <span id="tsSettingKeyHint">按 O 呼出设置</span>
+    </footer>
+  </div>
+</div>
+
+<!-- 二级全屏哥特弹层（难度 / 模式 / 存档 / 帮助 / 设置 / CG & 图鉴 / 成就） -->
+<div id="titleModal" class="ts-modal" style="display:none;" role="dialog" aria-modal="true">
+  <div class="ts-modal-backdrop" id="tsModalBackdrop"></div>
+  <div class="ts-modal-shell" id="tsModalShell"></div>
+</div>
+
+<!-- CG 高清灯箱 -->
+<div id="cgLightbox" class="cg-lightbox" style="display:none;" role="dialog" aria-modal="true">
+  <div class="cg-lb-backdrop" id="cgLbBackdrop"></div>
+  <div class="cg-lb-box" id="cgLbBox"></div>
+</div>
+
+<!-- 结束游戏 · 暂别王座谢幕页 -->
+<div id="farewellScreen" class="farewell-screen" style="display:none;" role="dialog" aria-modal="true" aria-label="暂别王座">
+  <div class="fw-card">
+    <div class="fw-crest">✶</div>
+    <h2>暂 别 王 座</h2>
+    <div class="fw-en">FAREWELL, REGICIDE</div>
+    <p>夜幕低垂，王座厅的烛火已为您留盏。感谢游玩《弑君者》，您现在可以安全关闭此页面。</p>
+    <button type="button" class="btn primary" id="fwReturnBtn">重返王座大厅</button>
+  </div>
+</div>
+
+<!-- ============================ 对局主界面 ============================ -->
 <div id="app">
   <header class="topbar">
     <div class="brand">
@@ -26,6 +129,9 @@
     <button class="btn small" id="btnFx" title="演出速度（×1 / ×2 / ×4）">演 ×1</button>
     <button class="btn small" id="btnSkills">技能</button>
     <button class="btn small" id="btnRules">规则</button>
+    <button class="btn small" id="btnSave">存档</button>
+    <button class="btn small" id="btnSettings" title="游戏设置">设置</button>
+    <button class="btn small" id="btnTitleMenu" title="返回开始界面">主菜单</button>
     <button class="btn small" id="btnRestart">重开</button>
   </header>
 
@@ -101,6 +207,7 @@
 <button class="btn small" id="endBtn">结 算</button>
 
 <div class="comic" id="comic">
+  <button type="button" class="comic-skip-top" id="comicSkipTop" aria-label="跳过开幕剧情">SKIP 跳过 ▸</button>
   <img class="comic-img" id="comicImg" alt="" draggable="false">
   <div class="comic-shade"></div>
   <div class="comic-caption">
@@ -109,21 +216,23 @@
       <span class="comic-page" id="comicPage">1 / 6</span>
       <div class="comic-dots" id="comicDots"></div>
       <div class="comic-actions">
-        <button class="btn small" id="comicSkip">跳过</button>
+        <button class="btn small" id="comicSkip">SKIP</button>
         <button class="btn primary" id="comicNext">继续</button>
       </div>
     </div>
   </div>
 </div>
 
-
   <script src="js/data.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/storage.js"></script>
   <script src="js/skills.js"></script>
   <script src="js/sound.js"></script>
   <script src="js/fx.js"></script>
   <script src="js/engine.js"></script>
   <script src="js/ai.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/title.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

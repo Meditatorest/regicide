@@ -6,11 +6,13 @@
 var Sound = (function () {
   var AC = (typeof window !== 'undefined') ? (window.AudioContext || window.webkitAudioContext) : null;
   var ctx = null;
-  var master = null, bgmBus = null, sfxBus = null, pluckBus = null;
+  var master = null, bgmBus = null, sfxBus = null, voiceBus = null, pluckBus = null;
   var bassBus = null, padBus = null, arpBus = null, percBus = null, leadBus = null, bellBus = null;
   var droneBus = null, voidBus = null;
 
-  var bgmEnabled = true, sfxEnabled = true;
+  var bgmEnabled = true, sfxEnabled = true, voiceEnabled = true;
+  var bgmVol = 0.8, sfxVol = 0.85, voiceVol = 0.9;
+  var BGM_BASE = 0.48, SFX_BASE = 0.78, VOICE_BASE = 0.95;
   var bgmPlaying = false;
   var schedId = null;
   var nextT = 0, stepIdx = 0;
@@ -46,11 +48,14 @@ var Sound = (function () {
     master = ctx.createGain(); master.gain.value = 0.8;
     master.connect(ctx.destination);
 
-    bgmBus = ctx.createGain(); bgmBus.gain.value = 0.42;
+    bgmBus = ctx.createGain(); bgmBus.gain.value = BGM_BASE * bgmVol;
     bgmBus.connect(master);
 
-    sfxBus = ctx.createGain(); sfxBus.gain.value = 0.7;
+    sfxBus = ctx.createGain(); sfxBus.gain.value = SFX_BASE * sfxVol;
     sfxBus.connect(master);
+
+    voiceBus = ctx.createGain(); voiceBus.gain.value = voiceEnabled ? (VOICE_BASE * voiceVol) : 0;
+    voiceBus.connect(master);
 
     bassBus = ctx.createGain(); bassBus.gain.value = TIER_MIX[tier][0]; bassBus.connect(bgmBus);
     padBus = ctx.createGain(); padBus.gain.value = TIER_MIX[tier][1]; padBus.connect(bgmBus);
@@ -552,6 +557,36 @@ var Sound = (function () {
     if (ctx.state === 'suspended') ctx.resume();
   }
 
+  function applyBusGain(bus, val) {
+    if (!bus || !ctx) return;
+    var t = ctx.currentTime;
+    bus.gain.cancelScheduledValues(t);
+    bus.gain.setValueAtTime(Math.max(0, val), t);
+  }
+
+  function setBgmVolume(v) {
+    bgmVol = Math.max(0, Math.min(1, Number(v)));
+    if (isNaN(bgmVol)) bgmVol = 0.8;
+    applyBusGain(bgmBus, BGM_BASE * bgmVol);
+  }
+
+  function setSfxVolume(v) {
+    sfxVol = Math.max(0, Math.min(1, Number(v)));
+    if (isNaN(sfxVol)) sfxVol = 0.85;
+    applyBusGain(sfxBus, SFX_BASE * sfxVol);
+  }
+
+  function setVoiceVolume(v) {
+    voiceVol = Math.max(0, Math.min(1, Number(v)));
+    if (isNaN(voiceVol)) voiceVol = 0.9;
+    applyBusGain(voiceBus, voiceEnabled ? (VOICE_BASE * voiceVol) : 0);
+  }
+
+  function setVoice(v) {
+    voiceEnabled = !!v;
+    applyBusGain(voiceBus, voiceEnabled ? (VOICE_BASE * voiceVol) : 0);
+  }
+
   return {
     play: play,
     startBgm: startBgm,
@@ -559,9 +594,18 @@ var Sound = (function () {
     unlock: unlock,
     setTier: setTier,
     getTier: function () { return tier; },
-    setBgm: function (v) { bgmEnabled = v; if (v) startBgm(); else stopBgm(); },
-    setSfx: function (v) { sfxEnabled = v; },
+    setBgm: function (v) { bgmEnabled = !!v; if (bgmEnabled) startBgm(); else stopBgm(); },
+    setSfx: function (v) { sfxEnabled = !!v; },
+    setVoice: setVoice,
+    setBgmVolume: setBgmVolume,
+    setSfxVolume: setSfxVolume,
+    setVoiceVolume: setVoiceVolume,
+    getBgmVolume: function () { return bgmVol; },
+    getSfxVolume: function () { return sfxVol; },
+    getVoiceVolume: function () { return voiceVol; },
+    getVoiceBus: function () { ensure(); return voiceBus; },
     bgmOn: function () { return bgmEnabled; },
-    sfxOn: function () { return sfxEnabled; }
+    sfxOn: function () { return sfxEnabled; },
+    voiceOn: function () { return voiceEnabled; }
   };
 })();
